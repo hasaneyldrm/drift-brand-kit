@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drift film</title>
+<link rel="stylesheet" href="../app/screens.css">
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; }
+  body { background: #EEF0F7; }
+  #bg { position: absolute; inset: 0; }
+  #stars { position: absolute; inset: 0; opacity: 0;
+    background:
+      radial-gradient(1.5px 1.5px at 8% 14%, #fff, transparent), radial-gradient(1px 1px at 18% 62%, #fff, transparent),
+      radial-gradient(2px 2px at 27% 22%, #fff, transparent), radial-gradient(1px 1px at 36% 84%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 62% 10%, #fff, transparent), radial-gradient(1px 1px at 71% 70%, #fff, transparent),
+      radial-gradient(2px 2px at 83% 30%, #fff, transparent), radial-gradient(1px 1px at 92% 78%, #fff, transparent),
+      radial-gradient(1px 1px at 48% 92%, #fff, transparent), radial-gradient(1.5px 1.5px at 56% 40%, #fff, transparent),
+      radial-gradient(1px 1px at 4% 88%, #fff, transparent), radial-gradient(1.5px 1.5px at 96% 6%, #fff, transparent); }
+  .stage { position: absolute; left: 50%; top: 616px; width: 0; height: 0; }
+  .slot { position: absolute; left: -195px; top: -422px; width: 390px; height: 844px; transform-origin: 50% 50%; will-change: transform, opacity; }
+  .slot .screen { border-radius: 56px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .7), 0 40px 80px rgba(20, 24, 60, .18), 0 8px 20px rgba(20, 24, 60, .08); }
+  .board { display: block; padding: 0; }
+
+  /* new screens */
+  .orb-hero { position: absolute; z-index: 2; left: 75px; top: 150px; width: 240px; height: 240px; filter: drop-shadow(0 28px 36px rgba(60, 50, 160, .28)); }
+  .wheel { position: relative; margin: 28px 20px 0; height: 300px; border-radius: 28px; background: #fff; overflow: hidden; box-shadow: var(--glow); }
+  .wheel .band { position: absolute; left: 12px; right: 12px; top: 122px; height: 56px; border-radius: 18px; background: var(--lilac-soft); }
+  .wheel .list { position: absolute; left: 0; right: 0; top: 122px; }
+  .wheel .row { height: 56px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 26px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .wheel .row small { font-size: 17px; font-weight: 500; color: var(--ink-2); }
+  .wheel::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0) 34%, rgba(255,255,255,0) 66%, #fff 100%); }
+  .note { margin: 20px 28px 0; font-size: 15px; line-height: 1.45; color: var(--ink-2); text-align: center; }
+  .note b { color: var(--ink); font-weight: 600; }
+  .fill-orb { position: relative; z-index: 3; width: 232px; height: 232px; margin: 32px auto 0; }
+  .fill-orb img { position: absolute; left: 24px; top: 24px; width: 184px; height: 184px; filter: drop-shadow(0 20px 28px rgba(60, 50, 160, .26)); }
+  .pring { position: absolute; inset: 0; width: 232px; height: 232px; transform: rotate(-90deg); fill: none; stroke-width: 6; stroke-linecap: round; }
+  .pring circle { stroke: rgba(255, 255, 255, .35); }
+  .pring .f { stroke: #fff; stroke-dasharray: 703.7; stroke-dashoffset: 703.7; }
+  .fill-orb em { position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); padding: 6px 14px; border-radius: 16px; font-style: normal; font-size: 15px; font-weight: 650; color: var(--ink);
+    background: rgba(255, 255, 255, .92); box-shadow: inset 0 0 0 1.5px #DDD5FD, var(--glow); font-variant-numeric: tabular-nums; }
+  .plan-list { position: relative; z-index: 3; display: grid; gap: 8px; margin: 36px 20px 0; }
+  .plan-row { display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 16px 0 8px; border-radius: 20px; background: #fff; box-shadow: 0 2px 8px rgba(27, 35, 80, .05); }
+  .plan-row .ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--lilac-soft); color: var(--lilac); }
+  .plan-row b { font-size: 15px; font-weight: 600; }
+  .plan-row time { margin-left: auto; font-size: 15px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .step { position: relative; }
+  .step b { flex: none; position: relative; }
+  .step time { margin-left: auto; }
+  .step.done b { text-decoration: none; }
+  .step b::after { content: ""; position: absolute; left: 0; top: 52%; height: 1.5px; width: var(--strike, 0%); background: rgba(154, 160, 186, .8); }
+  .cell img { transform-origin: 50% 50%; }
+  .tick svg { transform: scale(0); }
+  .option .tick { color: #fff; }
+
+  /* brand layers */
+  .abs { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
+  .glass { position: absolute; overflow: hidden; opacity: 0;
+    -webkit-backdrop-filter: var(--refract) blur(1.5px) saturate(160%); backdrop-filter: var(--refract) blur(1.5px) saturate(160%);
+    background: rgba(255, 255, 255, var(--tint, .1));
+    box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .95), inset 0 -1px 0 rgba(255, 255, 255, .35), inset 0 0 0 1px rgba(255, 255, 255, .45),
+      inset 0 0 40px rgba(255, 255, 255, .18), 0 24px 60px rgba(20, 30, 80, .16); }
+  .glass.onlight { box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .95), inset 0 0 0 1px rgba(27, 35, 80, .10), inset 0 -8px 24px rgba(27, 35, 80, .06),
+      inset 0 8px 24px rgba(255, 255, 255, .5), 0 20px 48px rgba(27, 35, 80, .14), 0 2px 6px rgba(27, 35, 80, .06); }
+  #tag { left: 840px; top: 72px; width: 240px; height: 72px; border-radius: 36px; display: grid; place-items: center; font-family: Figtree; font-size: 28px; font-weight: 650; color: #fff; }
+  #tag span { position: absolute; }
+  #moon { width: 300px; height: 300px; }
+  #cap { position: absolute; left: 0; top: 112px; width: 1920px; height: 80px; font-family: Figtree; color: #fff; text-align: center; }
+  .tw { display: inline-block; }
+  #cap span { position: absolute; left: 0; right: 0; font-size: 72px; font-weight: 700; letter-spacing: -.04em; line-height: 1; text-shadow: 0 2px 24px rgba(20, 30, 90, .3); }
+  #clock { left: 870px; top: 28px; width: 180px; height: 56px; border-radius: 28px; display: grid; place-items: center; font-family: Figtree; font-size: 24px; font-weight: 650; color: #fff; font-variant-numeric: tabular-nums; }
+  #clock span { position: absolute; }
+  #word { font-family: Figtree; font-size: 200px; font-weight: 700; letter-spacing: -.05em; color: #fff; line-height: 1; }
+  #line { width: 1920px; text-align: center; font-family: Figtree; font-size: 36px; font-weight: 500; color: rgba(255, 255, 255, .85); }
+  #bands { position: absolute; inset: 0; display: flex; pointer-events: none; }
+  .cband { flex: 1; position: relative; transform: translateY(1080px); }
+  .cband div { position: absolute; left: 48px; bottom: 72px; font-family: Figtree; }
+  .cband b { display: block; font-size: 40px; font-weight: 650; letter-spacing: -.02em; }
+  .cband small { display: block; margin-top: 8px; font-size: 24px; font-weight: 500; opacity: .7; }
+  .nm { width: 240px; height: 240px; opacity: 0; }
+  .nl { width: 320px; text-align: center; font-family: Figtree; font-size: 34px; font-weight: 650; color: #fff; letter-spacing: -.02em; opacity: 0; }
+  .nl small { display: block; margin-top: 6px; font-size: 22px; font-weight: 500; color: rgba(255, 255, 255, .7); }
+  #type { width: 1920px; text-align: center; font-family: Figtree; font-size: 216px; font-weight: 700; letter-spacing: -.055em; line-height: .96; color: var(--ink); opacity: 0; }
+  #scale { width: 1920px; display: flex; justify-content: center; align-items: baseline; gap: 64px; color: var(--ink); font-family: Figtree; opacity: 0; }
+  #scale span { font-weight: 650; letter-spacing: -.03em; }
+  #scale small { display: block; font-size: 24px; font-weight: 500; color: var(--ink-2); margin-top: 8px; }
+</style>
+</head>
+<body>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="4"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M8 3h8l3 8H5Z"/><path d="M12 11v7M8 21h8"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></symbol>
+</svg>
+
+<div id="bg"></div>
+<div id="stars"></div>
+<div class="stage" id="stage">
+<!-- 1 Question 1 -->
+<div class="slot"><section class="screen" data-pick="1">
+  <div class="sky sky-short"></div>
+  <div class="status light"><b>9:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+  <div class="topbar"><span class="round glassy"><svg><use href="#i-back"/></svg></span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div><span class="round ghost"></span></div>
+  <div class="q-head"><small>Question 1 of 3</small><h2>What keeps you up most nights?</h2></div>
+  <div class="options">
+    <div class="option"><img src="../img/moon/violet.webp" alt=""><span><b>Racing thoughts</b><small>Hard to switch off</small></span><i class="tick"><svg><use href="#i-check"/></svg></i></div>
+    <div class="option"><img src="../img/moon/peach.webp" alt=""><span><b>One more video</b><small>The phone comes to bed</small></span><i class="tick"><svg><use href="#i-check"/></svg></i></div>
+    <div class="option"><img src="../img/moon/blue.webp" alt=""><span><b>Light and noise</b><small>The room never gets calm</small></span><i class="tick"><svg><use href="#i-check"/></svg></i></div>
+  </div>
+  <div class="bottom"><div class="btn primary" data-press>Continue</div></div>
+</section></div>
+
+<!-- 2 Question 2 -->
+<div class="slot"><section class="screen" data-pick="1">
+  <div class="sky sky-short"></div>
+  <div class="status light"><b>9:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+  <div class="topbar"><span class="round glassy"><svg><use href="#i-back"/></svg></span><div class="dots"><i class="on"></i><i class="on"></i><i></i><i></i></div><span class="round ghost"></span></div>
+  <div class="q-head"><small>Question 2 of 3</small><h2>When do you usually fall asleep?</h2></div>
+  <div class="options">
+    <div class="option"><img src="../img/moon/mint.webp" alt=""><span><b>Before 11 pm</b><small>Early, most nights</small></span><i class="tick"><svg><use href="#i-check"/></svg></i></div>
+    <div class="option"><img src="../img/moon/blue.webp" alt=""><span><b>11 pm to 1 am</b><small>Somewhere around midnight</small></span><i class="tick"><svg><use href="#i-check"/></svg></i></div>
+    <div class="option"><img src="../img/moon/violet.webp" alt=""><span><b>After 1 am</b><small>Late, and it varies</small></span><i class="tick"><svg><use href="#i-check"/></svg></i></div>
+  </div>
+  <div class="bottom"><div class="btn primary" data-press>Continue</div></div>
+</section></div>
+
+<!-- 3 Wake time -->
+<div class="slot"><section class="screen" id="s-wake">
+  <div class="sky sky-short"></div>
+  <div class="status light"><b>9:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+  <div class="topbar"><span class="round glassy"><svg><use href="#i-back"/></svg></span><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><span class="round ghost"></span></div>
+  <div class="q-head"><small>Question 3 of 3</small><h2>When do you want to wake up?</h2></div>
+  <div class="wheel"><div class="band"></div><div class="list" id="wheel">
+    <div class="row">5:30<small>am</small></div><div class="row">5:45<small>am</small></div><div class="row">6:00<small>am</small></div><div class="row">6:15<small>am</small></div>
+    <div class="row">6:30<small>am</small></div><div class="row">6:45<small>am</small></div><div class="row">7:00<small>am</small></div><div class="row">7:15<small>am</small></div>
+    <div class="row">7:30<small>am</small></div><div class="row">7:45<small>am</small></div><div class="row">8:00<small>am</small></div>
+  </div></div>
+  <p class="note">Lights out at <b>10:45 pm</b> gives you eight hours</p>
+  <div class="bottom"><div class="btn primary" data-press>Build my plan</div></div>
+</section></div>
+
+<!-- 4 Building -->
+<div class="slot"><section class="screen" id="s-build">
+  <div class="sky sky-full"><img class="cloud c-c" src="../img/cloud/c3.webp" alt=""></div>
+  <div class="status light"><b>9:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+  <div class="topbar"><span class="round ghost"></span><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><span class="round ghost"></span></div>
+  <h2 class="on-sky">Your evening is taking shape</h2>
+  <div class="fill-orb"><svg class="pring" viewBox="0 0 232 232"><circle cx="116" cy="116" r="112"/><circle class="f" id="pfill" cx="116" cy="116" r="112"/></svg><img src="../img/moon/lilac.webp" alt=""><em id="ppct">0%</em></div>
+  <div class="plan-list">
+    <div class="plan-row" data-row><span class="ic"><svg><use href="#i-lamp"/></svg></span><b>Dim the lights</b><time>9:45 pm</time></div>
+    <div class="plan-row" data-row><span class="ic"><svg><use href="#i-phone"/></svg></span><b>Phone to the hallway</b><time>10:15 pm</time></div>
+    <div class="plan-row" data-row><span class="ic"><svg><use href="#i-moon"/></svg></span><b>Lights out</b><time>10:45 pm</time></div>
+    <div class="plan-row" data-row><span class="ic"><svg><use href="#i-sun"/></svg></span><b>Wake up</b><time>7:00 am</time></div>
+  </div>
+</section></div>
+
+<!-- 5 Tonight -->
+<div class="slot"><section class="screen" id="s-tonight">
+  <div class="sky sky-head"><img class="cloud c-d" src="../img/cloud/c2.webp" alt=""></div>
+  <div class="status light"><b>9:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+  <div class="head"><span class="brand">Drift</span><span class="round glassy"><svg><use href="#i-bell"/></svg></span></div>
+  <div class="week glass-card">
+    <div class="day"><small>Mon</small><img src="../img/moon/mint.webp" alt=""><em>8</em></div>
+    <div class="day"><small>Tue</small><img src="../img/moon/blue.webp" alt=""><em>9</em></div>
+    <div class="day"><small>Wed</small><img src="../img/moon/peach.webp" alt=""><em>10</em></div>
+    <div class="day"><small>Thu</small><img src="../img/moon/violet.webp" alt=""><em>11</em></div>
+    <div class="day today"><small>Fri</small><span class="empty"></span><em>12</em></div>
+    <div class="day"><small>Sat</small><span class="empty"></span><em>13</em></div>
+    <div class="day"><small>Sun</small><span class="empty"></span><em>14</em></div>
+  </div>
+  <div class="greet"><h3>Good evening, Mia</h3><small>Friday, December 12</small></div>
+  <div class="orb-wrap"><img class="orb" data-bob src="../img/moon/lilac.webp" alt=""><div class="orb-text"><b id="count">1 h 00 min</b></div></div>
+  <div class="steps">
+    <div class="step done" style="--strike:100%"><span class="ic"><svg><use href="#i-lamp"/></svg></span><b>Dim the lights</b><time>9:45</time></div>
+    <div class="step now" id="st2"><span class="ic"><svg><use href="#i-phone"/></svg></span><b>Phone to the hallway</b><time>10:15</time></div>
+    <div class="step" id="st3"><span class="ic"><svg><use href="#i-pen"/></svg></span><b>Two-minute worry list</b><time>10:30</time></div>
+  </div>
+  <nav class="tabbar">
+    <span class="tab on"><svg><use href="#i-moon"/></svg>Tonight</span><span class="tab"><svg><use href="#i-cal"/></svg>Nights</span>
+    <span class="tab"><svg><use href="#i-wave"/></svg>Sounds</span><span class="tab"><svg><use href="#i-user"/></svg>You</span>
+  </nav>
+</section></div>
+
+<!-- 6 Nights -->
+<div class="slot"><section class="screen" id="s-nights">
+  <div class="sky sky-short"></div>
+  <div class="status light"><b>9:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+  <div class="head"><span class="brand">Nights</span><span class="round glassy"><svg><use href="#i-cal"/></svg></span></div>
+  <div class="month glass-card">
+    <div class="month-top"><b>December</b><small id="ncount">0 nights</small></div>
+    <div class="dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+    <div class="grid" id="ngrid"></div>
+  </div>
+  <div class="summary">
+    <div class="sum-card"><small>On plan</small><b><em id="onplan" style="font-style:normal">0</em> <span>of 11</span></b></div>
+    <div class="sum-card"><small>Avg. lights out</small><b>10:52</b></div>
+  </div>
+  <div class="legend">
+    <span class="pill" style="--c:#5CC8A8"><i></i>Rested</span><span class="pill" style="--c:#5B9BEA"><i></i>On plan</span>
+    <span class="pill" style="--c:#F2A27E"><i></i>Late</span><span class="pill" style="--c:#8E6FE0"><i></i>Restless</span>
+  </div>
+  <nav class="tabbar">
+    <span class="tab"><svg><use href="#i-moon"/></svg>Tonight</span><span class="tab on"><svg><use href="#i-cal"/></svg>Nights</span>
+    <span class="tab"><svg><use href="#i-wave"/></svg>Sounds</span><span class="tab"><svg><use href="#i-user"/></svg>You</span>
+  </nav>
+</section></div>
+
+</div>
+
+<div id="bands">
+  <div class="cband" style="background:#F6F6FA;color:#1B2350"><div><b>Paper</b><small>#F6F6FA</small></div></div>
+  <div class="cband" style="background:#4C8FE8;color:#fff"><div><b>Sky</b><small>#4C8FE8</small></div></div>
+  <div class="cband" style="background:#7B61F2;color:#fff"><div><b>Lilac</b><small>#7B61F2</small></div></div>
+  <div class="cband" style="background:#EFEBFF;color:#1B2350"><div><b>Lilac soft</b><small>#EFEBFF</small></div></div>
+  <div class="cband" style="background:#1B2350;color:#fff"><div><b>Ink</b><small>#1B2350</small></div></div>
+</div>
+<img class="abs nm" src="../img/moon/mint.webp" alt=""><img class="abs nm" src="../img/moon/blue.webp" alt="">
+<img class="abs nm" src="../img/moon/peach.webp" alt=""><img class="abs nm" src="../img/moon/violet.webp" alt="">
+<div class="abs nl">Rested<small>#5CC8A8</small></div><div class="abs nl">On plan<small>#5B9BEA</small></div>
+<div class="abs nl">Late<small>#F2A27E</small></div><div class="abs nl">Restless<small>#8E6FE0</small></div>
+<div class="abs" id="type"><span class="tw">Sleep</span> <span class="tw">a little</span><br><span class="tw">better</span></div>
+<div class="abs" id="scale">
+  <div><span style="font-size:120px">Aa</span><small>Display 72</small></div>
+  <div><span style="font-size:88px">Aa</span><small>Title 52</small></div>
+  <div><span style="font-size:56px">Aa</span><small>Screen 30</small></div>
+  <div><span style="font-size:34px;font-weight:500">Aa</span><small>Body 17</small></div>
+</div>
+<img class="abs" id="moon" src="../img/moon/lilac.webp" alt="">
+<div class="abs" id="word">Drift</div>
+<div class="abs" id="line">A gentle sleep coach</div>
+<div class="glass" id="lens"></div>
+<div id="cap"><span id="cp-a"></span><span id="cp-b"></span></div>
+<div class="glass" id="clock"><span id="ck-a"></span><span id="ck-b"></span></div>
+<div class="glass" id="tag"><span id="tg-a"></span><span id="tg-b"></span></div>
+<script src="lens.js"></script>
+<script>
+// ---------------- timeline: everything sits on the music's grid ----------------
+// Opening (bars 0-3): no music, only the clock, one tick a second; each night is three ticks.
+// From bar 4 the music: slow1.mp3 (90 bpm, E-flat major) slowed to 76 bpm with its pitch kept.
+// Music bars 4-11 play under film bars 4-11, music 14-16 under film 12-14 (its drop lands on film bar 14, the lockup), then its ending, slower still.
+const STRETCH = 76 / 90, BT = 60 / 76, T4 = 11;
+const mbar = n => (0.36 + n * 8 / 3) / STRETCH;                        // music bar n, in the slowed track's time
+window.MUSIC = { file: 'slow1.mp3', stretch: STRETCH, start: T4, root: 311.13,
+  parts: [[mbar(4), mbar(12)], [mbar(14), mbar(17)], [mbar(24), mbar(24) + 4.4, 0.9]] };
+const at = (bar, beat = 0) => bar < 4 ? bar * 3 + beat : T4 + (bar - 4) * 4 * BT + beat * BT;
+window.DURATION = at(15) + 4.4 / 0.9 - .2;
+const RISE = [at(3, 1), at(4)];                    // the screens come up on "Try Drift"
+const HOLD = [0, 1, 2, 3, 4, 5].map(() => 3 * BT), MOVE = BT;   // each screen owns one bar
+const arrive = HOLD.map((_, i) => at(4 + i));
+const LAST = HOLD.length - 1, LEAVE = at(10) - .35;
+const P0 = RISE[0], INTRO = RISE[1] - RISE[0];
+const NC = { in: at(11), out: at(12) };                                   // a moon per beat
+const CO = { in: at(12), sweep: [at(12, .4), at(13)], out: at(13) };      // colour curtain
+const TY = { in: at(13), sweep: [at(13, .6), at(13, 2.4)], out: at(13, 2.5) };
+const EN = { up: [at(13, 3), at(14)], word: at(14, 2), line: at(15) };
+const NX = i => 960 + (i - 1.5) * 380;
+
+function pathIndex(t) {
+  if (t < RISE[0]) return -1.6;
+  if (t < RISE[1]) return -1.6 + 1.6 * io((t - RISE[0]) / INTRO);
+  for (let i = 0; i < HOLD.length; i++) {
+    const h = arrive[i] + HOLD[i];
+    if (i === LAST) { if (t < LEAVE) return i; break; }
+    if (t < h) return i;
+    if (t < h + MOVE) return i + io((t - h) / MOVE);
+  }
+  return LAST + io((t - LEAVE) / .9) * 2.2;
+}
+
+function lensAt(t) {
+  if (t < NC.out + .45) {                                                  // orb lands on each moon on its beat
+    let x;
+    if (t < NC.in) x = mix(-300, NX(0), out((t - NC.in + .15) / .15));
+    else { const k = (t - NC.in) / BT, i = Math.min(3, Math.floor(k)), f = k - i; x = i >= 3 ? NX(3) : mix(NX(i), NX(i + 1), io(clamp((f - .55) / .45))); }
+    if (t > NC.out) x = mix(NX(3), 2240, io((t - NC.out) / .45));
+    return { x, y: 470, w: 300, h: 300, r: 150 };
+  }
+  if (t < CO.sweep[1] + .1) return { x: mix(-260, 2180, io(seg(t, ...CO.sweep))), y: 540, w: 460, h: 160, r: 80 };
+  if (t < TY.sweep[1] + .1) return { x: mix(-500, 2420, io(seg(t, ...TY.sweep))), y: 404, w: 620, h: 240, r: 120 };
+  const lk = io(seg(t, at(14, 1.4), at(14, 2.2)));
+  return { x: mix(960, 620, lk), y: 500, w: mix(400, 340, lk), h: mix(400, 340, lk), r: mix(200, 170, lk) };
+}
+function lensOpacity(t) {
+  if (t < NC.in - .15) return 0;
+  if (t < TY.sweep[1] + .1) return 1;
+  if (t < EN.up[0]) return 0;
+  return out((t - EN.up[0]) / .4);
+}
+const SECTIONS = [[0, '']];
+
+// ---------------- screens ----------------
+const slots = [...document.querySelectorAll('.slot')];
+const NIGHTS = ['mint','blue','blue','peach','mint','violet','blue','mint','blue','peach','violet'];
+const grid = document.getElementById('ngrid');
+grid.innerHTML = '<span class="cell"></span>' + Array.from({ length: 31 }, (_, i) => i < 11
+  ? `<span class="cell"><img src="../img/moon/${NIGHTS[i]}.webp" alt=""><em>${i + 1}</em></span>`
+  : `<span class="cell${i === 11 ? ' today' : ''}"><i></i><em>${i + 1}</em></span>`).join('');
+const nightImgs = [...grid.querySelectorAll('img')];
+function pick(screen, k) {
+  const opt = screen.querySelectorAll('.option')[+screen.dataset.pick], tick = opt.querySelector('.tick');
+  opt.style.boxShadow = `inset 0 0 0 ${mix(1.5, 2, k)}px rgba(156,136,247,${k}), 0 12px 32px rgba(123,97,242,${mix(.14, .24, k)})`;
+  opt.querySelector('img').style.transform = `rotate(${-8 * k}deg)`;
+  tick.style.background = `rgba(123,97,242,${k})`; tick.style.boxShadow = `inset 0 0 0 1.5px rgba(220,221,234,${1 - k})`;
+  tick.querySelector('svg').style.transform = `scale(${k})`;
+}
+function press(btn, d) { const k = d < 0 || d > .28 ? 0 : Math.sin(Math.PI * d / .28); btn.style.transform = `scale(${1 - .03 * k})`; }
+const tone = (stops, k) => { const n = stops.length - 1, i = Math.min(n - 1, Math.floor(clamp(k) * n)); return mixc(stops[i], stops[i + 1], clamp(k) * n - i); };
+
+// inner beats (seconds after a screen arrives) — also used for sound cues
+const BEAT = { pick1: BT, press1: 2 * BT - .1, pick2: BT, press2: 2 * BT - .1, wheel: [.15, 2 * BT], press3: 2.5 * BT, ring: [0, 3 * BT], strike: [2 * BT - .35, 2 * BT], fill: 0 };
+
+let lastTag = null, tagSince = 0;
+window.seek = function (t) {
+  const s = pathIndex(t), a = i => t - arrive[i];
+
+  // background: night opening, evening screens that darken, paper for the kit, night lockup
+  let night = mix(1, 0, io(seg(t, at(3, 1), at(4, .5))));
+  if (t >= at(4)) night = clamp((s + .5) / 6);
+  const paper = seg(t, CO.out - .2, CO.out + .2) * (1 - seg(t, TY.out, TY.out + .5));
+  const low = mixc(tone(['#F4F5FA', '#C9D6F4', '#7E8FD6', '#3A3F86'], night), '#F6F6FA', paper);
+  const high = mixc(tone(['#E4E8F4', '#A9BCEB', '#4D5AA8', '#14183E'], night), '#DCE6F8', paper);
+  window.__night = night;
+  $('bg').style.background = `radial-gradient(120% 90% at 50% 110%, ${low} 0%, ${high} 72%)`;
+  $('stars').style.opacity = clamp((night - .55) / .45) * .9 * (1 - paper);
+
+  // screens on the moon's path
+  slots.forEach((el, i) => {
+    const u = i - s, au = Math.abs(u);
+    el.style.transform = `translate(${u * 540}px, ${70 * u * u}px) rotate(${u * 7}deg) scale(${.94 - .18 * Math.min(au, 1.6)})`;
+    el.style.opacity = clamp(1.9 - au) * seg(t, P0 - .1, P0 + .4);
+    el.style.zIndex = 100 - Math.round(au * 10);
+    el.style.filter = au > .05 ? `brightness(${1 - .1 * Math.min(au, 1.5)})` : 'none';
+  });
+  pick(slots[0].querySelector('.screen'), out((a(0) - BEAT.pick1 + .06) / .2)); press(slots[0].querySelector('[data-press]'), a(0) - BEAT.press1);
+  pick(slots[1].querySelector('.screen'), out((a(1) - BEAT.pick2 + .06) / .2)); press(slots[1].querySelector('[data-press]'), a(1) - BEAT.press2);
+  $('wheel').style.transform = `translateY(${-56 * mix(2, 6, io((a(2) - BEAT.wheel[0]) / (BEAT.wheel[1] - BEAT.wheel[0])))}px)`;
+  press(slots[2].querySelector('[data-press]'), a(2) - BEAT.press3);
+  const rk = io((a(3) - BEAT.ring[0]) / (BEAT.ring[1] - BEAT.ring[0]));
+  $('pfill').style.strokeDashoffset = 703.7 * (1 - rk); $('ppct').style.display = 'none';
+  slots[3].querySelectorAll('[data-row]').forEach((row, j) => { const k = out((a(3) - j * BT * .75 + .06) / .3); row.style.opacity = k; row.style.transform = `translateY(${(1 - k) * 12}px)`; });
+  const sk = io((a(4) - BEAT.strike[0]) / (BEAT.strike[1] - BEAT.strike[0]));
+  const st2 = $('st2'), st3 = $('st3');
+  st2.style.setProperty('--strike', `${sk * 100}%`);
+  st2.querySelector('b').style.color = mixc('#1B2350', '#9AA0BA', sk);
+  st2.querySelector('.ic').style.background = mixc('#EFEBFF', '#E7F6F1', sk);
+  st2.querySelector('.ic').style.color = mixc('#7B61F2', '#45B39D', sk);
+  st2.style.boxShadow = `inset 0 0 0 1.5px rgba(156,136,247,${1 - sk}), 0 2px 8px rgba(27,35,80,.04)`;
+  st3.style.boxShadow = `inset 0 0 0 1.5px rgba(156,136,247,${sk}), 0 ${2 + 10 * sk}px ${8 + 24 * sk}px rgba(123,97,242,${.04 + .1 * sk})`;
+  $('count').textContent = '30 min';
+  document.querySelectorAll('[data-bob]').forEach(img => img.style.transform = `translateY(${Math.sin(t * 1.6) * 6}px)`);
+  let shown = 0;
+  nightImgs.forEach((img, j) => { const k = out((a(5) - BEAT.fill - j * BT / 4 + .05) / .22); if (k > .5) shown++; img.style.opacity = k; img.style.transform = `scale(${mix(.4, 1, k)}) translateY(${(1 - k) * -10}px)`; });
+  $('ncount').textContent = `${shown} night${shown === 1 ? '' : 's'}`; $('onplan').textContent = Math.round(8 * shown / 11);
+
+  // night colours
+  document.querySelectorAll('.nm').forEach((m, i) => {
+    const k = out((t - NC.in - i * BT + .08) / .3), ko = io((t - NC.out + .1 - i * .03) / .3);
+    place(m, NX(i) - 120, 350 + (1 - k) * 40 - ko * 40, 1, k * (1 - ko));
+    place(document.querySelectorAll('.nl')[i], NX(i) - 160, 640 + (1 - k) * 40, 1, k * (1 - ko));
+  });
+  // colour bands
+  // one curtain: sweeps in from the right, leaves to the left, each band's label settles a beat later
+  { const k = io((t - CO.in + .1) / .45), ko = io((t - CO.out + .1) / .4);
+    $('bands').style.clipPath = `inset(0 ${(1 - k) * 100}% 0 ${ko * 100}%)`;
+    document.querySelectorAll('.cband').forEach((b, i) => {
+      b.style.transform = 'none';
+      const lk = out((t - CO.in - .2 - i * .125) / .3);
+      b.firstElementChild.style.opacity = lk; b.firstElementChild.style.transform = `translateY(${(1 - lk) * 16}px)`;
+    }); }
+  // type
+  const tko = io((t - TY.out) / .4);
+  place($('type'), 0, 200, 1, (t > TY.in - .1 ? 1 : 0) * (1 - tko));
+  document.querySelectorAll('.tw').forEach((w, i) => { const k = out((t - TY.in - i * BT + .06) / .28); w.style.opacity = k; w.style.transform = `translateY(${(1 - k) * 40}px)`; w.style.filter = `blur(${(1 - k) * 8}px)`; });
+  const sk2 = out((t - at(13, 2) + .06) / .35);
+  place($('scale'), 0, 740 + (1 - sk2) * 20, 1, sk2 * (1 - tko));
+
+  // moon in glass: opening and closing lockup
+  const lens = $('lens'), L = lensAt(t);
+  setLens(lens, L); lens.style.opacity = lensOpacity(t);
+  const onLight = paper > .5; lens.classList.toggle('onlight', onLight); $('tag').classList.toggle('onlight', onLight);
+  lens.style.setProperty('--tint', onLight ? '.04' : '.08');
+  let mo = 0, my = 1240;
+  if (t >= EN.up[0]) { my = mix(900, 500, out(seg(t, ...EN.up))); mo = out((t - EN.up[0]) / .3); }
+  place($('moon'), L.x - 150, my - 150, 1, mo);
+  const wk = out((t - EN.word + .06) / .4); place($('word'), 852 + (1 - wk) * 40, 400, 1, wk);
+  const lnk = out((t - EN.line + .06) / .5); place($('line'), 0, 760 + (1 - lnk) * 16, 1, lnk);
+
+  // section tag
+  const label = SECTIONS.filter(([x]) => t >= x).pop()[1];
+  if (label !== lastTag) { if (lastTag !== null) tagSince = t; $('tg-b').textContent = lastTag || ''; $('tg-a').textContent = label; lastTag = label; }
+  const gk = out((t - tagSince) / .4);
+  $('tg-a').style.opacity = gk; $('tg-a').style.transform = `translateY(${(1 - gk) * 40}px)`;
+  $('tg-b').style.opacity = 1 - gk; $('tg-b').style.transform = `translateY(${-gk * 40}px)`;
+  $('tag').style.color = onLight ? '#1B2350' : '#fff';
+  $('tag').style.opacity = 0;
+};
+
+// ---------------- story: one line per bar ----------------
+const STORY = [
+  [0, 'Monday. Still awake.'], [at(1), 'Tuesday. Still awake.'], [at(2), 'Wednesday. Still awake.'],
+  [at(3), 'Thursday.'], [at(3, 1), 'Try Drift.'],
+  [at(4), 'Tell it what keeps you up'], [at(5), 'when you fall asleep'], [at(6), 'and when you want to wake'],
+  [at(7), "It builds tonight's plan"], [at(8), 'and walks you through it'], [at(9), 'Night after night'],
+  [at(10), 'Friday.'], [at(10, 2), 'Asleep.'], [at(11) - .4, ''],
+  [at(11), 'Every night becomes a moon'], [at(12) - .1, ''],
+];
+const fmt = (h, m) => `${h}:${String(m).padStart(2, '0')} am`;
+// the clock ticks once a second: it moves a minute on each tick
+const CLOCK = [[0, '1:12 am'], [at(0, 1), fmt(1, 13)], [at(0, 2), fmt(1, 14)],
+  [at(1), '2:03 am'], [at(1, 1), fmt(2, 4)], [at(1, 2), fmt(2, 5)],
+  [at(2), '2:47 am'], [at(2, 1), fmt(2, 48)], [at(2, 2), fmt(2, 49)], [at(3), '9:30 pm'], [at(7), '9:40 pm'], [at(8), '10:15 pm'], [at(9), '7:00 am'], [at(10), '10:48 pm']];
+const roll = (ids, list, t, st, dur = .3) => {
+  const idx = list.findLastIndex(([x]) => t >= x - .06), v = list[idx][1], prev = idx > 0 ? list[idx - 1][1] : '';
+  st.since = idx > 0 ? list[idx][0] - .06 : -9;          // deterministic: the change starts on its own beat
+  if (v !== st.last) { $(ids[1]).textContent = prev; $(ids[0]).textContent = v; st.last = v; }
+  const k = out((t - st.since) / dur);
+  $(ids[0]).style.opacity = k; $(ids[0]).style.transform = `translateY(${(1 - k) * 28}px)`; $(ids[0]).style.filter = `blur(${(1 - k) * 6}px)`;
+  $(ids[1]).style.opacity = 1 - k; $(ids[1]).style.transform = `translateY(${-k * 28}px)`; $(ids[1]).style.filter = `blur(${k * 6}px)`;
+};
+const capState = { since: 0 }, ckState = { since: 0 };
+// 1 = the big clock in the middle (sleepless nights, and Friday), 0 = the small pill on top
+const big = t => {
+  if (t < at(10) - .5) return 1 - io(seg(t, at(3, 1), at(4)));            // nights, then up to the top as the screens rise
+  return t < at(11) - .1 ? io(seg(t, at(10), at(10, 1))) : 0;     // Friday fades where it is, no flight to the top   // back for Friday, gone for the moons
+};
+const clockAt = t => lerpShape({ x: 960, y: 56, w: 180, h: 56, r: 28 }, { x: 960, y: 470, w: 600, h: 200, r: 100 }, clamp(big(t)));
+const _seek = window.seek;
+window.seek = function (t) {
+  _seek(t);
+  roll(['cp-a', 'cp-b'], STORY, t, capState);
+  const b = clamp(big(t));
+  $('cap').style.opacity = 1;
+  const lightBg = clamp((.6 - window.__night) / .2) * (t < at(11) ? 1 : 0);
+  $('cap').style.color = mixc('#FFFFFF', '#1B2350', lightBg);
+  $('cap').querySelectorAll('span').forEach(e => e.style.textShadow = lightBg > .5 ? 'none' : '');
+  $('clock').classList.toggle('onlight', lightBg > .5); $('clock').style.color = mixc('#FFFFFF', '#1B2350', lightBg);
+  $('cap').style.transform = `translateY(${mix(0, 512, b)}px)`;
+  roll(['ck-a', 'ck-b'], CLOCK, t, ckState, t < at(3) ? .2 : .3);
+  const cs = clockAt(t);
+  if (t < at(3)) { const ph = t % 1, p = Math.exp(-ph * 9); cs.w += 8 * p; cs.h += 3 * p; }   // a small pulse on every tick
+  setLens($('clock'), cs);
+  $('clock').style.fontSize = `${Math.round(mix(24, 96, b))}px`;
+  $('clock').style.opacity = out(t / .25) * (1 - seg(t, at(11) - .4, at(11) - .15));
+};
+
+// sound cues: [time the sound should land, sound, gain]. The music carries the beat; effects only mark moments.
+window.DUCK = [[at(11) - .3, at(12), .35]];   // music steps back while the four moons play their notes
+window.CUES = (() => {
+  const c = [];
+  for (let k = 0; k <= 10; k++) c.push([k, 'tick1', .6]);
+  c.push([at(4), 'whoosh2', .8]);
+  ['swish', 'whoosh', 'swish', 'whoosh', 'swish'].forEach((w, i) => c.push([at(5 + i), w, .45]));
+  c.push([at(4) + BEAT.pick1, 'tap', .6], [at(5) + BEAT.pick2, 'tap', .6]);
+  [0, 1, 2, 3].forEach(j => c.push([at(7) + j * BT * .75 + .1, 'tap', .35]));
+  c.push([at(8) + BEAT.strike[1], 'confirm', .8]);
+  [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24].forEach((n, j) => c.push([at(9) + j * BT / 4 + .05, `bell${n}`, .22 + j * .015]));
+  c.push([LEAVE + .2, 'whoosh2', .7]);
+  [0, 4, 7, 12].forEach((n, i) => c.push([NC.in + i * BT, `bell${n}`, 1.0], [NC.in + i * BT, 'pop', .5]));
+  c.push([CO.in, 'whoosh2', .7], [CO.out, 'swish', .5]);
+  c.push([EN.up[1], 'riser', .5], [EN.up[1], 'impact', .6], [EN.word + .2, 'sparkle', .4]);
+  return c;
+})();
+
+setLens($('tag'), { x: 960, y: 108, w: 240, h: 72, r: 36 });
+
+filmReady(t => [lensAt(t), clockAt(t)]);
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drift film: every night gets a color</title>
+<link rel="stylesheet" href="../app/screens.css">
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; }
+  body { background: #14183E; }
+  #bg { position: absolute; inset: 0; }
+  /* a still film grain over the sky, so the night gradient never bands */
+  #grain { position: absolute; inset: 0; opacity: .05; mix-blend-mode: overlay; background-size: 512px 512px; pointer-events: none; z-index: 50; }
+  #stars { position: absolute; inset: 0; opacity: 0;
+    background:
+      radial-gradient(1.5px 1.5px at 8% 14%, #fff, transparent), radial-gradient(1px 1px at 18% 62%, #fff, transparent),
+      radial-gradient(2px 2px at 27% 22%, #fff, transparent), radial-gradient(1px 1px at 36% 84%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 62% 10%, #fff, transparent), radial-gradient(1px 1px at 71% 70%, #fff, transparent),
+      radial-gradient(2px 2px at 83% 30%, #fff, transparent), radial-gradient(1px 1px at 92% 78%, #fff, transparent),
+      radial-gradient(1px 1px at 48% 92%, #fff, transparent), radial-gradient(1.5px 1.5px at 56% 40%, #fff, transparent),
+      radial-gradient(1px 1px at 4% 88%, #fff, transparent), radial-gradient(1.5px 1.5px at 96% 6%, #fff, transparent); }
+  .stage { position: absolute; left: 50%; top: 616px; width: 0; height: 0; z-index: 10; }
+  .slot { position: absolute; left: -195px; top: -422px; width: 390px; height: 844px; transform-origin: 50% 50%; will-change: transform, opacity; opacity: 0; }
+  .slot .screen { border-radius: 56px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .7), 0 40px 80px rgba(20, 24, 60, .18), 0 8px 20px rgba(20, 24, 60, .08); }
+  .step { position: relative; }
+  .step b { flex: none; position: relative; }
+  .step time { margin-left: auto; }
+  .step.done b { text-decoration: none; }
+  .step b::after { content: ""; position: absolute; left: 0; top: 52%; height: 1.5px; width: var(--strike, 0%); background: rgba(154, 160, 186, .8); }
+  .cell { position: relative; }
+  .cell img { position: absolute; left: 50%; top: 0; margin-left: -18px; opacity: 0; }   /* the moon lands over the empty night ring */
+
+  /* the moons: every one is a 360 px glass moon, placed by its centre and scaled to size */
+  #moons { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
+  .mn { position: absolute; left: 0; top: 0; width: 360px; height: 360px; opacity: 0; transform-origin: 50% 50%; will-change: transform, opacity;
+    filter: drop-shadow(0 24px 40px rgba(10, 12, 40, .28)); }
+  .lg { position: absolute; left: 0; top: 0; width: 280px; text-align: center; font-family: Figtree; font-size: 36px; font-weight: 650; letter-spacing: -.02em; color: #fff; opacity: 0; z-index: 21; }
+
+  .roll { position: absolute; left: 0; width: 1920px; font-family: Figtree; text-align: center; color: #fff; z-index: 30; }
+  .roll span { position: absolute; left: 0; right: 0; line-height: 1; }
+  #day { top: 136px; height: 44px; }
+  #day span { font-size: 40px; font-weight: 550; opacity: .7; letter-spacing: -.01em; line-height: 44px; }
+  #stat { top: 196px; height: 104px; }
+  #stat span { font-size: 96px; font-weight: 700; letter-spacing: -.045em; line-height: 104px; }
+  #big { top: 476px; height: 128px; }
+  #big span { font-size: 112px; font-weight: 700; letter-spacing: -.045em; line-height: 128px; text-shadow: 0 2px 24px rgba(20, 30, 90, .3); }
+  #cap { top: 112px; height: 80px; }
+  #cap span { font-size: 72px; font-weight: 700; letter-spacing: -.04em; line-height: 80px; }
+
+  .abs { position: absolute; left: 0; top: 0; will-change: transform, opacity; z-index: 30; }
+  #word { font-family: Figtree; font-size: 200px; font-weight: 700; letter-spacing: -.05em; color: #fff; line-height: 1; opacity: 0; }
+  #line { width: 1920px; text-align: center; font-family: Figtree; font-size: 48px; font-weight: 500; color: rgba(255, 255, 255, .85); opacity: 0; }
+  #fade { position: absolute; inset: 0; background: #14183E; opacity: 0; z-index: 60; pointer-events: none; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="4"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M8 3h8l3 8H5Z"/><path d="M12 11v7M8 21h8"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16Z"/></symbol>
+</svg>
+
+<div id="bg"></div>
+<div id="stars"></div>
+<div id="grain"></div>
+<div class="stage">
+<!-- Nights -->
+<div class="slot" id="n-slot"><section class="screen" id="s-nights">
+  <div class="sky sky-short"></div>
+  <div class="status light"><b>10:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+  <div class="head"><span class="brand">Nights</span><span class="round glassy"><svg><use href="#i-cal"/></svg></span></div>
+  <div class="month glass-card">
+    <div class="month-top"><b>December</b><small id="ncount">0 nights</small></div>
+    <div class="dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+    <div class="grid" id="ngrid"></div>
+  </div>
+  <div class="summary">
+    <div class="sum-card"><small>On plan</small><b><em id="onplan" style="font-style:normal">0</em> <span id="ofn">of 0</span></b></div>
+    <div class="sum-card"><small>Avg. lights out</small><b>10:52</b></div>
+  </div>
+  <div class="legend">
+    <span class="pill" style="--c:#5CC8A8"><i></i>Rested</span><span class="pill" style="--c:#5B9BEA"><i></i>On plan</span>
+    <span class="pill" style="--c:#F2A27E"><i></i>Late</span><span class="pill" style="--c:#8E6FE0"><i></i>Restless</span>
+  </div>
+  <nav class="tabbar">
+    <span class="tab"><svg><use href="#i-moon"/></svg>Tonight</span><span class="tab on"><svg><use href="#i-cal"/></svg>Nights</span>
+    <span class="tab"><svg><use href="#i-wave"/></svg>Sounds</span><span class="tab"><svg><use href="#i-user"/></svg>You</span>
+  </nav>
+</section></div>
+
+<!-- Tonight -->
+<div class="slot" id="t-slot"><section class="screen" id="s-tonight">
+  <div class="sky sky-head"><img class="cloud c-d" src="../img/cloud/c2.webp" alt=""></div>
+  <div class="status light"><b>10:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+  <div class="head"><span class="brand">Drift</span><span class="round glassy"><svg><use href="#i-bell"/></svg></span></div>
+  <div class="week glass-card">
+    <div class="day today"><small>Mon</small><span class="empty"></span><em>8</em></div>
+    <div class="day"><small>Tue</small><span class="empty"></span><em>9</em></div>
+    <div class="day"><small>Wed</small><span class="empty"></span><em>10</em></div>
+    <div class="day"><small>Thu</small><span class="empty"></span><em>11</em></div>
+    <div class="day"><small>Fri</small><span class="empty"></span><em>12</em></div>
+    <div class="day"><small>Sat</small><span class="empty"></span><em>13</em></div>
+    <div class="day"><small>Sun</small><span class="empty"></span><em>14</em></div>
+  </div>
+  <div class="greet"><h3>Good evening, Mia</h3><small>Monday, December 8</small></div>
+  <div class="orb-wrap"><img class="orb" data-bob src="../img/moon/lilac.webp" alt=""><div class="orb-text"><b>30 min</b></div></div>
+  <div class="steps">
+    <div class="step done" style="--strike:100%"><span class="ic"><svg><use href="#i-lamp"/></svg></span><b>Dim the lights</b><time>9:45</time></div>
+    <div class="step now" id="st2"><span class="ic"><svg><use href="#i-phone"/></svg></span><b>Phone to the hallway</b><time>10:15</time></div>
+    <div class="step" id="st3"><span class="ic"><svg><use href="#i-pen"/></svg></span><b>Two-minute worry list</b><time>10:30</time></div>
+  </div>
+  <nav class="tabbar">
+    <span class="tab on"><svg><use href="#i-moon"/></svg>Tonight</span><span class="tab"><svg><use href="#i-cal"/></svg>Nights</span>
+    <span class="tab"><svg><use href="#i-wave"/></svg>Sounds</span><span class="tab"><svg><use href="#i-user"/></svg>You</span>
+  </nav>
+</section></div>
+</div>
+
+<div id="moons"></div>
+<div class="roll" id="big"><span id="bg-a"></span><span id="bg-b"></span></div>
+<div class="roll" id="day"><span id="dy-a"></span><span id="dy-b"></span></div>
+<div class="roll" id="stat"><span id="st-a"></span><span id="st-b"></span></div>
+<div class="roll" id="cap"><span id="cp-a"></span><span id="cp-b"></span></div>
+<div class="abs" id="word">Drift</div>
+<div class="abs" id="line">A gentle sleep coach</div>
+<div id="fade"></div>
+<script src="lens.js"></script>
+<script src="story-d.js"></script>
+</body>
+</html>

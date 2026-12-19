@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drift brand kit</title>
+<link rel="icon" href="img/moon/lilac.png">
+<link rel="stylesheet" href="landing.css">
+<link rel="stylesheet" href="kit.css">
+<style>
+  :root { --night: linear-gradient(180deg, #14163E 0%, #22266A 70%, #2E3180 100%); --night-ink: #14163E; }
+  .b-hero { position: relative; overflow: hidden; padding: 152px 20px 104px; text-align: center; background: var(--night); color: #fff; }
+  .b-hero .stars, .stage-night .stars { position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background: radial-gradient(1.5px 1.5px at 8% 18%, #fff, transparent), radial-gradient(1px 1px at 22% 64%, #fff, transparent),
+      radial-gradient(2px 2px at 30% 26%, #fff, transparent), radial-gradient(1px 1px at 64% 12%, #fff, transparent),
+      radial-gradient(1px 1px at 74% 72%, #fff, transparent), radial-gradient(2px 2px at 86% 32%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 94% 84%, #fff, transparent), radial-gradient(1px 1px at 50% 90%, #fff, transparent); }
+  .lk { position: relative; display: inline-flex; align-items: center; gap: .24em; font-weight: 700; letter-spacing: -.04em; line-height: 1; }
+  .lk img { box-shadow: none; border-radius: 0; width: 1.36em; height: 1.36em; filter: drop-shadow(0 .12em .2em rgba(10, 12, 50, .35)); }
+  .b-hero .lk { font-size: 104px; }
+  @media (max-width: 600px) { .b-hero { padding: 128px 20px 88px; } .b-hero .lk { font-size: 64px; } .b-hero p { font-size: 20px; } }
+  .b-hero p { position: relative; margin-top: 28px; font-size: 24px; font-weight: 500; color: rgba(255, 255, 255, .72); }
+  .b-hero small { position: relative; display: block; margin-top: 64px; font-size: 15px; color: rgba(255, 255, 255, .5); }
+
+  .stage-night { position: relative; background: var(--night); color: #fff; }
+  .stage .lk { font-size: 48px; }
+  .stage-paper .lk { color: var(--ink); }
+  .stage-paper .lk img { filter: drop-shadow(0 6px 10px rgba(27, 35, 80, .16)); }
+  .k-2-1 { grid-template-columns: 1fr; }
+  @media (min-width: 860px) { .k-2-1 { grid-template-columns: 2fr 1fr; } .k-3 { grid-template-columns: repeat(3, 1fr); } }
+
+  .app-icon { width: 128px; height: 128px; border-radius: 30px; display: grid; place-items: center; background: var(--night);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 12px 24px rgba(20, 22, 62, .28); }
+  .app-icon img { width: 88px; height: 88px; }
+  .sizes { display: flex; align-items: end; gap: 24px; }
+  .sizes img { filter: drop-shadow(0 6px 10px rgba(27, 35, 80, .16)); }
+
+  .space { position: relative; padding: 28px; border-radius: 16px; background: var(--lilac-soft); }
+  .space > span { display: inline-flex; align-items: center; gap: 12px; padding: 0 4px; border-radius: 8px; background: var(--paper); font-size: 40px; font-weight: 700; letter-spacing: -.04em; color: var(--ink); }
+  .space img { width: 54px; height: 54px; }
+  .space i { position: absolute; display: grid; place-items: center; font: 600 13px Figtree, sans-serif; font-style: normal; color: var(--lilac); }
+  .space .x-t { top: 4px; left: 0; right: 0; height: 24px; }
+  .space .x-l { left: 0; top: 0; bottom: 0; width: 28px; }
+  .space .e-left { left: 2px; top: 50%; transform: translateY(-50%) rotate(-90deg); }
+
+  .num-row { display: flex; align-items: baseline; gap: 12px; color: var(--ink); }
+  .num-row b { font-size: 120px; font-weight: 700; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .num-row span { font-size: 32px; font-weight: 500; color: var(--ink-2); }
+
+  .voice { display: grid; gap: 16px; }
+  @media (min-width: 860px) { .voice { grid-template-columns: repeat(3, 1fr); } }
+  .v-card { padding: 28px 24px; border-radius: 28px; background: #fff; box-shadow: var(--card); display: grid; gap: 12px; align-content: start; }
+  .v-card q { quotes: none; font-size: 28px; font-weight: 700; letter-spacing: -.03em; line-height: 1.12; }
+  .v-card span { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+
+  .film { position: relative; border-radius: 28px; overflow: hidden; background: var(--night-ink); box-shadow: var(--card); aspect-ratio: 16 / 9; }
+  .nav.on-night { background: rgba(20, 22, 62, .42); box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .18), 0 8px 24px rgba(8, 10, 40, .24); }
+  .nav.on-night .logo span { color: #fff; }
+  .nav.on-night .links a { color: rgba(255, 255, 255, .72); }
+  .nav.on-night .links a:hover { color: #fff; }
+  .nav { transition: background-color .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s cubic-bezier(.22, 1, .36, 1); }
+  .nav .links a { transition: color .25s; }
+  .b-hero .eyebrow-n { position: relative; display: block; margin-bottom: 32px; font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, .6); }
+  .figs { display: grid; gap: 32px; }
+  @media (min-width: 860px) { .figs { grid-template-columns: 1fr 1fr; } }
+  .fig { display: grid; gap: 8px; }
+  .fig small { font-size: 15px; color: var(--ink-2); }
+  .fig.good .num-row b { color: var(--lilac); }
+  @media (max-width: 600px) { .num-row { flex-wrap: wrap; column-gap: 8px; row-gap: 0; } .num-row b { font-size: 88px; } .num-row span { font-size: 22px; } }
+  .v-card q { text-wrap: balance; }
+  .film video { width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body class="kit">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></symbol>
+  <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M8 3h8l3 8H5Z"/><path d="M12 11v7M8 21h8"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16Z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="4"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path class="fill" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8s-1.9-.8-3.1-.8c-1.6 0-3 .9-3.9 2.3-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.7 2.4 3 2.4 1.2 0 1.6-.8 3.1-.8s1.8.8 3.1.8c1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7 0 0-2.6-1-2.7-4Zm-2.3-6.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3Z"/></symbol>
+</svg>
+
+<header class="top">
+  <nav class="nav glass" data-glass="14">
+    <a class="logo" href="index.html"><img src="img/moon/lilac.webp" alt="" style="border-radius:0;box-shadow:none"><span>Drift</span></a>
+    <div class="links"><a href="#logo">Logo</a><a href="#color">Color</a><a href="#type">Type</a><a href="#voice">Voice</a><a href="#ui">Components</a><a href="#film">Film</a></div>
+    <a class="btn btn-sm" href="index.html">Landing</a>
+  </nav>
+</header>
+
+<main>
+  <section class="b-hero">
+    <div class="stars"></div>
+    <small class="eyebrow-n rise">Brand kit</small>
+    <span class="lk rise"><img src="img/moon/lilac.webp" alt="">Drift</span>
+    <p class="rise" style="--d:.1s">A gentle sleep coach</p>
+  </section>
+
+  <!-- 01 Logo -->
+  <section class="k-sec" id="logo">
+    <header class="k-head reveal"><small class="eyebrow">01</small><h2>Logo</h2><p>One glass moon and the word Drift. The moon also works alone, from the app icon down to 24 px.</p></header>
+    <div class="k-grid k-2-1">
+      <figure class="tile reveal"><div class="stage stage-night" style="height:280px"><div class="stars"></div><span class="lk"><img src="img/moon/lilac.webp" alt="">Drift</span></div><figcaption><b>Lockup on night</b><span>The main use. Moon 1.36× the type size, gap a quarter of the moon</span></figcaption></figure>
+      <figure class="tile reveal" style="--d:.06s"><div class="stage" style="height:280px"><span class="app-icon"><img src="img/moon/lilac.webp" alt=""></span></div><figcaption><b>App icon</b><span>The moon on the night sky, nothing else</span></figcaption></figure>
+    </div>
+    <div class="k-grid k-3" style="margin-top:16px">
+      <figure class="tile reveal"><div class="stage stage-paper"><span class="lk"><img src="img/moon/lilac.webp" alt="">Drift</span></div><figcaption><b>Lockup on paper</b><span>Ink wordmark, same moon</span></figcaption></figure>
+      <figure class="tile reveal" style="--d:.06s"><div class="stage"><span class="sizes"><img src="img/moon/lilac.webp" width="96" height="96" alt=""><img src="img/moon/lilac.webp" width="48" height="48" alt=""><img src="img/moon/lilac.webp" width="24" height="24" alt=""></span></div><figcaption><b>Moon alone</b><span>96, 48, 24 px. Below 24 px use the app icon</span></figcaption></figure>
+      <figure class="tile reveal" style="--d:.12s"><div class="stage"><span class="space"><i class="x-t">x</i><i class="x-l">x</i><span><img src="img/moon/lilac.webp" alt="">Drift</span></span></div><figcaption><b>Clear space</b><span>x is half the moon, on every side</span></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 02 Color -->
+  <section class="k-sec" id="color">
+    <header class="k-head reveal"><small class="eyebrow">02</small><h2>Color</h2><p>Paper by day, night sky for the brand moments. Lilac marks the one thing to do. The moons carry everything else.</p></header>
+    <div class="k-grid k-4">
+      <div class="sw reveal" style="--s:#F6F6FA"><i></i><b>Paper</b><code>#F6F6FA</code><span>Background</span></div>
+      <div class="sw reveal" style="--s:#FFFFFF"><i></i><b>Card</b><code>#FFFFFF</code><span>Cards, sheets</span></div>
+      <div class="sw reveal" style="--s:#1B2350"><i></i><b>Ink</b><code>#1B2350</code><span>Text, 15 : 1 on white</span></div>
+      <div class="sw reveal" style="--s:#7B61F2"><i></i><b>Lilac</b><code>#7B61F2</code><span>Accent, 4.3 : 1 with white</span></div>
+      <div class="sw reveal" style="--s:#5E6688"><i></i><b>Ink 2</b><code>#5E6688</code><span>Secondary text</span></div>
+      <div class="sw reveal" style="--s:#EFEBFF"><i></i><b>Lilac soft</b><code>#EFEBFF</code><span>Icon wells, selection</span></div>
+      <div class="sw reveal" style="--s:linear-gradient(180deg,#14163E,#22266A 70%,#2E3180)"><i></i><b>Night</b><code>#14163E → #2E3180</code><span>Logo, film, app icon</span></div>
+      <div class="sw reveal" style="--s:linear-gradient(180deg,#4C8FE8,#6FA5EE 40%,#B4CFF6 75%,#F6F6FA)"><i></i><b>Sky</b><code>#4C8FE8 → #F6F6FA</code><span>Top of a screen only</span></div>
+    </div>
+    <h3 class="k-sub reveal">Night colors</h3>
+    <div class="k-grid k-4">
+      <div class="sw sw-moon reveal"><img src="img/moon/mint.webp" alt=""><b>Rested</b><code>#5CC8A8</code></div>
+      <div class="sw sw-moon reveal"><img src="img/moon/blue.webp" alt=""><b>On plan</b><code>#5B9BEA</code></div>
+      <div class="sw sw-moon reveal"><img src="img/moon/peach.webp" alt=""><b>Late</b><code>#F2A27E</code></div>
+      <div class="sw sw-moon reveal"><img src="img/moon/violet.webp" alt=""><b>Restless</b><code>#8E6FE0</code></div>
+    </div>
+  </section>
+
+  <!-- 03 Type -->
+  <section class="k-sec" id="type">
+    <header class="k-head reveal"><small class="eyebrow">03</small><h2>Type</h2><p>Figtree, one family. Numbers are big and tabular: the brand counts nights, not sheep.</p></header>
+    <div class="tile tile-pad reveal" style="padding:32px;margin-bottom:16px"><small class="t-label">Numerals, tabular</small><div class="figs"><div class="fig"><div class="num-row"><b>847</b><span>sheep</span></div><small>Before. The count nobody wants</small></div><div class="fig good"><div class="num-row"><b>8</b><span>of 11 nights on plan</span></div><small>After. The count Drift keeps</small></div></div></div>
+    <div class="type-list reveal">
+      <div class="t-row"><span class="t-meta">Display<br>72 / 1.04 · 700</span><span class="t-s" style="font-size:72px;letter-spacing:-.04em;font-weight:700;line-height:1.04">Fewer sheep. More sleep.</span></div>
+      <div class="t-row"><span class="t-meta">Title<br>52 / 1.08 · 700</span><span class="t-s" style="font-size:52px;letter-spacing:-.035em;font-weight:700">There has to be a better way</span></div>
+      <div class="t-row"><span class="t-meta">Screen title<br>30 / 1.12 · 650</span><span class="t-s" style="font-size:30px;letter-spacing:-.03em;font-weight:650">When do you usually fall asleep?</span></div>
+      <div class="t-row"><span class="t-meta">Body<br>17 / 1.5 · 400</span><span class="t-s" style="font-size:17px;line-height:1.5;color:var(--ink-2)">Three questions, one bedtime that fits, three small steps tonight.</span></div>
+      <div class="t-row"><span class="t-meta">Label<br>15 · 600</span><span class="t-s" style="font-size:15px;font-weight:600;color:var(--lilac)">Question 2 of 3</span></div>
+    </div>
+  </section>
+
+  <!-- 04 Voice -->
+  <section class="k-sec" id="voice">
+    <header class="k-head reveal"><small class="eyebrow">04</small><h2>Voice</h2><p>Short lines, said on the beat. A little dry humor about the night, never a lecture.</p></header>
+    <div class="voice">
+      <div class="v-card reveal"><q>Fewer sheep. More sleep.</q><span>Two short halves that rhyme. The joke carries the promise.</span></div>
+      <div class="v-card reveal" style="--d:.06s"><q>Three questions.</q><span>Say how small the effort is, with a number.</span></div>
+      <div class="v-card reveal" style="--d:.12s"><q>Rested.</q><span>One word for the result. Let the moon color say the rest.</span></div>
+    </div>
+  </section>
+
+  <!-- 05 Components -->
+  <section class="k-sec" id="ui">
+    <header class="k-head reveal"><small class="eyebrow">05</small><h2>Components</h2><p>Spacing on a 4 px grid. Radius 28 for cards, 20 for rows, 14 for icon wells. Try them.</p></header>
+    <div class="k-grid k-2">
+      <div class="tile tile-pad reveal">
+        <small class="t-label">Buttons</small>
+        <div class="row-wrap"><a class="btn" href="#ui"><svg><use href="#i-apple"/></svg>Get Drift</a><a class="btn btn-quiet" href="#ui">How it works</a><a class="btn btn-sm" href="#ui">Get Drift</a></div>
+        <small class="t-label">Pills</small>
+        <div class="row-wrap"><span class="pill" style="--c:#5CC8A8"><i></i>Rested</span><span class="pill" style="--c:#5B9BEA"><i></i>On plan</span><span class="pill" style="--c:#F2A27E"><i></i>Late</span></div>
+      </div>
+      <div class="tile tile-pad reveal" style="--d:.06s">
+        <small class="t-label">Option card</small>
+        <div class="options" id="options" style="margin-top:0">
+          <button class="option"><img src="img/moon/mint.webp" alt=""><span><b>Before 11 pm</b><small>Early, most nights</small></span><i class="tick"><svg><use href="#i-check"/></svg></i></button>
+          <button class="option sel"><img src="img/moon/blue.webp" alt=""><span><b>11 pm to 1 am</b><small>Somewhere around midnight</small></span><i class="tick"><svg><use href="#i-check"/></svg></i></button>
+        </div>
+      </div>
+      <div class="tile tile-pad reveal">
+        <small class="t-label">Step rows</small>
+        <div class="steps" style="margin-top:0">
+          <div class="step done"><span class="ic"><svg><use href="#i-lamp"/></svg></span><b>Dim the lights</b><time>9:45</time></div>
+          <div class="step now"><span class="ic"><svg><use href="#i-phone"/></svg></span><b>Phone to the hallway</b><time>10:15</time></div>
+          <div class="step wait"><span class="ic"><svg><use href="#i-pen"/></svg></span><b>Two-minute worry list</b><time>10:30</time></div>
+        </div>
+      </div>
+      <div class="tile tile-pad reveal" style="--d:.06s">
+        <small class="t-label">Glass tab bar</small>
+        <div class="glass-demo" style="height:200px;margin:0">
+          <div class="gd-sky"><img class="gd-cloud" src="img/cloud/c2.webp" alt=""><img class="gd-moon" src="img/moon/lilac.webp" alt=""><img class="gd-moon2" src="img/moon/mint.webp" alt=""></div>
+          <nav class="tabbar-k glass" data-glass="14">
+            <span class="tab-k on"><svg><use href="#i-moon"/></svg>Tonight</span>
+            <span class="tab-k"><svg><use href="#i-cal"/></svg>Nights</span>
+            <span class="tab-k"><svg><use href="#i-wave"/></svg>Sounds</span>
+            <span class="tab-k"><svg><use href="#i-user"/></svg>You</span>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Screens -->
+  <section class="k-sec" id="screens">
+    <header class="k-head reveal"><small class="eyebrow">06</small><h2>Screens</h2><p>Light paper, a sky band at the top, white cards, one glass moon as the hero of each screen.</p></header>
+    <div class="screens reveal">
+      <figure class="device"><img src="img/screens/question.png" alt=""></figure>
+      <figure class="device"><img src="img/screens/tonight.png" alt=""></figure>
+      <figure class="device"><img src="img/screens/nights.png" alt=""></figure>
+    </div>
+  </section>
+
+  <!-- 07 Film -->
+  <section class="k-sec" id="film">
+    <header class="k-head reveal"><small class="eyebrow">07</small><h2>Film</h2><p>Stop counting sheep. Every cut on the beat.</p></header>
+    <div class="film reveal"><video poster="film/drift-c-poster.jpg" src="film/drift-c.mp4" controls playsinline preload="metadata"></video></div>
+  </section>
+
+  <footer class="k-foot">A practice brand kit. Drift is not a real app. <a href="index.html">See the landing</a></footer>
+</main>
+
+<svg class="glass-defs" width="0" height="0" aria-hidden="true"><defs id="glass-defs"></defs></svg>
+<script src="glass.js"></script>
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .15 })
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el))
+  const nav = document.querySelector('.nav'), hero = document.querySelector('.b-hero')
+  const onNight = () => nav.classList.toggle('on-night', hero.getBoundingClientRect().bottom > 72)
+  addEventListener('scroll', onNight, { passive: true }); onNight()
+  const opts = [...document.querySelectorAll('#options .option')]
+  opts.forEach(o => o.addEventListener('click', () => opts.forEach(x => x.classList.toggle('sel', x === o))))
+</script>
+</body>
+</html>

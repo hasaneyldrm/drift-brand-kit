@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drift: a gentle sleep coach</title>
+<link rel="icon" href="img/brand/icon-96.png">
+<link rel="stylesheet" href="landing.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></symbol>
+  <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M8 3h8l3 8H5Z"/><path d="M12 11v7M8 21h8"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16Z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path class="fill" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8s-1.9-.8-3.1-.8c-1.6 0-3 .9-3.9 2.3-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.7 2.4 3 2.4 1.2 0 1.6-.8 3.1-.8s1.8.8 3.1.8c1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7 0 0-2.6-1-2.7-4Zm-2.3-6.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3Z"/></symbol>
+</svg>
+
+<header class="top">
+  <nav class="nav glass" data-glass="14">
+    <a class="logo" href="#"><img src="img/brand/icon.webp" alt=""><span>Drift</span></a>
+    <div class="links"><a href="#plan">How it works</a><a href="#nights">Nights</a><a href="brand.html">Brand kit</a></div>
+    <a class="btn btn-sm" href="#get">Get Drift</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="sky"><img class="cl cl-a" src="img/cloud/c2.webp" alt=""><img class="cl cl-b" src="img/cloud/c4.webp" alt=""><img class="cl cl-c" src="img/cloud/c1.webp" alt=""></div>
+    <div class="hero-copy rise">
+      <h1>Sleep a little better, every night</h1>
+      <p>Answer three questions. Drift builds a calm evening plan and turns every night into a moon you can look back on.</p>
+      <div class="actions">
+        <a class="btn" href="#get"><svg><use href="#i-apple"/></svg>Get Drift</a>
+        <a class="btn btn-quiet" href="#plan">How it works</a>
+      </div>
+    </div>
+    <div class="hero-stage rise" style="--d:.12s">
+      <img class="moon m-1" src="img/moon/mint.webp" alt="">
+      <img class="moon m-2" src="img/moon/peach.webp" alt="">
+      <img class="moon m-3" src="img/moon/violet.webp" alt="">
+      <img class="moon m-4" src="img/moon/blue.webp" alt="">
+      <figure class="device device-hero"><img src="img/screens/tonight.png" alt="Drift Tonight screen"></figure>
+    </div>
+  </section>
+
+  <section class="block" id="plan">
+    <div class="copy reveal">
+      <small class="eyebrow">Three questions</small>
+      <h2>A plan that starts from your night</h2>
+      <p>No sleep scores, no wearables. Tell Drift when you fall asleep and what keeps you up, and it suggests four small steps for tonight.</p>
+      <div class="options" id="options">
+        <button class="option"><img src="img/moon/mint.webp" alt=""><span><b>Before 11 pm</b><small>Early, most nights</small></span><i class="tick"><svg><use href="#i-check"/></svg></i></button>
+        <button class="option sel"><img src="img/moon/blue.webp" alt=""><span><b>11 pm to 1 am</b><small>Somewhere around midnight</small></span><i class="tick"><svg><use href="#i-check"/></svg></i></button>
+        <button class="option"><img src="img/moon/violet.webp" alt=""><span><b>After 1 am</b><small>Late, and it varies</small></span><i class="tick"><svg><use href="#i-check"/></svg></i></button>
+      </div>
+    </div>
+    <figure class="device reveal" style="--d:.1s"><img src="img/screens/question.png" alt="Drift question screen"></figure>
+  </section>
+
+  <section class="block block-flip" id="evening">
+    <div class="copy reveal">
+      <small class="eyebrow">Your evening</small>
+      <h2>Four small steps, one at a time</h2>
+      <p>Drift only shows what matters now. Finish a step and the next one lights up, right up to lights out.</p>
+      <div class="steps" id="steps">
+        <div class="step"><span class="ic"><svg><use href="#i-lamp"/></svg></span><b>Dim the lights</b><time>9:45</time></div>
+        <div class="step"><span class="ic"><svg><use href="#i-phone"/></svg></span><b>Phone to the hallway</b><time>10:15</time></div>
+        <div class="step"><span class="ic"><svg><use href="#i-pen"/></svg></span><b>Two-minute worry list</b><time>10:30</time></div>
+        <div class="step"><span class="ic"><svg><use href="#i-moon"/></svg></span><b>Lights out</b><time>10:45</time></div>
+      </div>
+    </div>
+    <div class="orb-stage reveal" style="--d:.1s">
+      <img class="orb" src="img/moon/lilac.webp" alt="">
+      <div class="countdown glass" data-glass="10"><small>Lights out in</small><b id="count">1 h 00 min</b></div>
+    </div>
+  </section>
+
+  <section class="block" id="nights">
+    <div class="copy reveal">
+      <small class="eyebrow">Nights</small>
+      <h2>Every night becomes a moon</h2>
+      <p>Each morning Drift asks one question. Your answer colours the night, and after a few weeks you can see which evenings worked.</p>
+      <div class="legend">
+        <span class="pill" style="--c:#5CC8A8"><i></i>Rested</span>
+        <span class="pill" style="--c:#5B9BEA"><i></i>On plan</span>
+        <span class="pill" style="--c:#F2A27E"><i></i>Late</span>
+        <span class="pill" style="--c:#8E6FE0"><i></i>Restless</span>
+      </div>
+    </div>
+    <figure class="device reveal" style="--d:.1s"><img src="img/screens/nights.png" alt="Drift Nights screen"></figure>
+  </section>
+
+  <section class="moons reveal">
+    <div class="moon-row">
+      <figure><img src="img/moon/mint.webp" alt=""><figcaption>Mon</figcaption></figure>
+      <figure><img src="img/moon/blue.webp" alt=""><figcaption>Tue</figcaption></figure>
+      <figure><img src="img/moon/peach.webp" alt=""><figcaption>Wed</figcaption></figure>
+      <figure><img src="img/moon/violet.webp" alt=""><figcaption>Thu</figcaption></figure>
+      <figure class="now"><img src="img/moon/lilac.webp" alt=""><figcaption>Tonight</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="end" id="get">
+    <img class="end-icon reveal" src="img/brand/icon-512.png" alt="">
+    <h2 class="reveal">Tonight is a good night to start</h2>
+    <p class="reveal">Your plan is ready in under a minute.</p>
+    <div class="actions center reveal"><a class="btn" href="#"><svg><use href="#i-apple"/></svg>Get Drift</a></div>
+    <footer>A practice brand kit. Drift is not a real app. <a href="brand.html">Brand kit</a></footer>
+  </section>
+</main>
+
+<nav class="dock glass" data-glass="12"><a class="btn" href="#get"><svg><use href="#i-apple"/></svg>Get Drift</a></nav>
+
+<svg class="glass-defs" width="0" height="0" aria-hidden="true"><defs id="glass-defs"></defs></svg>
+<script src="glass.js"></script>
+<script src="landing.js"></script>
+</body>
+</html>

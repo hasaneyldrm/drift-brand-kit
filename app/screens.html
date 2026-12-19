@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drift app screens</title>
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="4"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M8 3h8l3 8H5Z"/><path d="M12 11v7M8 21h8"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16Z"/></symbol>
+</svg>
+
+<div class="board">
+
+<!-- 1. Welcome -->
+<section class="screen" id="welcome">
+  <div class="sky sky-tall"><img class="cloud c-a" src="../img/cloud/c2.webp" alt=""><img class="cloud c-b" src="../img/cloud/c1.webp" alt=""></div>
+  <div class="status light"><b>9:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+  <img class="mia-big" src="../img/char/base.webp" alt="">
+  <div class="sheet">
+    <img class="icon" src="../img/brand/icon-192.png" alt="">
+    <h1>Sleep a little better, every night</h1>
+    <p>Three questions, then a bedtime plan that fits your evenings.</p>
+    <div class="btn primary">Get started</div>
+    <div class="link">I already have an account</div>
+  </div>
+</section>
+
+<!-- 2. Question -->
+<section class="screen" id="question">
+  <div class="sky sky-short"></div>
+  <div class="status light"><b>9:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+  <div class="topbar"><span class="round glassy"><svg><use href="#i-back"/></svg></span><div class="dots"><i class="on"></i><i class="on"></i><i></i><i></i></div><span class="round ghost"></span></div>
+  <div class="q-head">
+    <small>Question 2 of 3</small>
+    <h2>When do you usually fall asleep?</h2>
+  </div>
+  <div class="options">
+    <div class="option"><img src="../img/moon/mint.webp" alt=""><span><b>Before 11 pm</b><small>Early, most nights</small></span><i class="tick"></i></div>
+    <div class="option sel"><img src="../img/moon/blue.webp" alt=""><span><b>11 pm to 1 am</b><small>Somewhere around midnight</small></span><i class="tick on"><svg><use href="#i-check"/></svg></i></div>
+    <div class="option"><img src="../img/moon/violet.webp" alt=""><span><b>After 1 am</b><small>Late, and it varies</small></span><i class="tick"></i></div>
+  </div>
+  <div class="bottom"><div class="btn primary">Continue</div></div>
+</section>
+
+<!-- 3. Analyzing -->
+<section class="screen" id="analyzing">
+  <div class="sky sky-full"><img class="cloud c-c" src="../img/cloud/c3.webp" alt=""></div>
+  <div class="status light"><b>9:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+  <div class="topbar"><span class="round ghost"></span><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><span class="round ghost"></span></div>
+  <h2 class="on-sky">Analyzing your answers</h2>
+  <div class="progress glass-card">
+    <img src="../img/moon/blue.webp" alt="">
+    <span><b>Sleep pattern</b><small>Matching your bedtime</small></span>
+    <em>72%</em>
+    <svg class="ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle class="fill" cx="12" cy="12" r="9" style="stroke-dashoffset:15.8"/></svg>
+  </div>
+  <img class="mia-mid" src="../img/char/think.webp" alt="">
+  <div class="chips">
+    <span class="pill" style="--c:#45B39D"><i></i>Bedtime<b>done</b></span>
+    <span class="pill" style="--c:#4C8FE8"><i></i>Sleep pattern<b>72%</b></span>
+    <span class="pill" style="--c:#C9B6F7"><i></i>Mornings<b>next</b></span>
+  </div>
+</section>
+
+<!-- 4. Tonight -->
+<section class="screen" id="tonight">
+  <div class="sky sky-head"><img class="cloud c-d" src="../img/cloud/c2.webp" alt=""></div>
+  <div class="status light"><b>9:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+  <div class="head">
+    <span class="brand">Drift</span>
+    <span class="round glassy"><svg><use href="#i-bell"/></svg></span>
+  </div>
+  <div class="week glass-card">
+    <div class="day"><small>Mon</small><img src="../img/moon/mint.webp" alt=""><em>8</em></div>
+    <div class="day"><small>Tue</small><img src="../img/moon/blue.webp" alt=""><em>9</em></div>
+    <div class="day"><small>Wed</small><img src="../img/moon/peach.webp" alt=""><em>10</em></div>
+    <div class="day"><small>Thu</small><img src="../img/moon/violet.webp" alt=""><em>11</em></div>
+    <div class="day today"><small>Fri</small><span class="empty"></span><em>12</em></div>
+    <div class="day"><small>Sat</small><span class="empty"></span><em>13</em></div>
+    <div class="day"><small>Sun</small><span class="empty"></span><em>14</em></div>
+  </div>
+  <div class="greet"><h3>Good evening, Mia</h3><small>Friday, December 12</small></div>
+  <div class="orb-wrap">
+    <img class="orb" src="../img/moon/lilac.webp" alt="">
+    <div class="orb-text"><small>Lights out in</small><b>1 h 20 min</b></div>
+  </div>
+  <div class="steps">
+    <div class="step done"><span class="ic"><svg><use href="#i-lamp"/></svg></span><b>Dim the lights</b><time>9:45</time></div>
+    <div class="step now"><span class="ic"><svg><use href="#i-phone"/></svg></span><b>Phone to the hallway</b><time>10:15</time></div>
+    <div class="step"><span class="ic"><svg><use href="#i-pen"/></svg></span><b>Two-minute worry list</b><time>10:30</time></div>
+  </div>
+  <nav class="tabbar">
+    <span class="tab on"><svg><use href="#i-moon"/></svg>Tonight</span>
+    <span class="tab"><svg><use href="#i-cal"/></svg>Nights</span>
+    <span class="tab"><svg><use href="#i-wave"/></svg>Sounds</span>
+    <span class="tab"><svg><use href="#i-user"/></svg>You</span>
+  </nav>
+</section>
+
+<!-- 5. Nights -->
+<section class="screen" id="nights">
+  <div class="sky sky-short"></div>
+  <div class="status light"><b>9:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+  <div class="head"><span class="brand">Nights</span><span class="round glassy"><svg><use href="#i-cal"/></svg></span></div>
+  <div class="month glass-card">
+    <div class="month-top"><b>December</b><small>11 nights</small></div>
+    <div class="dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+    <div class="grid"><span class="cell"></span><span class="cell"><img src="../img/moon/mint.webp" alt=""><em>1</em></span><span class="cell"><img src="../img/moon/blue.webp" alt=""><em>2</em></span><span class="cell"><img src="../img/moon/blue.webp" alt=""><em>3</em></span><span class="cell"><img src="../img/moon/peach.webp" alt=""><em>4</em></span><span class="cell"><img src="../img/moon/mint.webp" alt=""><em>5</em></span><span class="cell"><img src="../img/moon/violet.webp" alt=""><em>6</em></span><span class="cell"><img src="../img/moon/blue.webp" alt=""><em>7</em></span><span class="cell"><img src="../img/moon/mint.webp" alt=""><em>8</em></span><span class="cell"><img src="../img/moon/blue.webp" alt=""><em>9</em></span><span class="cell"><img src="../img/moon/peach.webp" alt=""><em>10</em></span><span class="cell"><img src="../img/moon/violet.webp" alt=""><em>11</em></span><span class="cell today"><i></i><em>12</em></span><span class="cell"><i></i><em>13</em></span><span class="cell"><i></i><em>14</em></span><span class="cell"><i></i><em>15</em></span><span class="cell"><i></i><em>16</em></span><span class="cell"><i></i><em>17</em></span><span class="cell"><i></i><em>18</em></span><span class="cell"><i></i><em>19</em></span><span class="cell"><i></i><em>20</em></span><span class="cell"><i></i><em>21</em></span><span class="cell"><i></i><em>22</em></span><span class="cell"><i></i><em>23</em></span><span class="cell"><i></i><em>24</em></span><span class="cell"><i></i><em>25</em></span><span class="cell"><i></i><em>26</em></span><span class="cell"><i></i><em>27</em></span><span class="cell"><i></i><em>28</em></span><span class="cell"><i></i><em>29</em></span><span class="cell"><i></i><em>30</em></span><span class="cell"><i></i><em>31</em></span></div>
+  </div>
+  <div class="summary">
+    <div class="sum-card"><small>On plan</small><b>8 <span>of 11</span></b></div>
+    <div class="sum-card"><small>Avg. lights out</small><b>10:52</b></div>
+  </div>
+  <div class="legend">
+    <span class="pill" style="--c:#5CC8A8"><i></i>Rested</span>
+    <span class="pill" style="--c:#5B9BEA"><i></i>On plan</span>
+    <span class="pill" style="--c:#F2A27E"><i></i>Late</span>
+    <span class="pill" style="--c:#8E6FE0"><i></i>Restless</span>
+  </div>
+  <nav class="tabbar">
+    <span class="tab"><svg><use href="#i-moon"/></svg>Tonight</span>
+    <span class="tab on"><svg><use href="#i-cal"/></svg>Nights</span>
+    <span class="tab"><svg><use href="#i-wave"/></svg>Sounds</span>
+    <span class="tab"><svg><use href="#i-user"/></svg>You</span>
+  </nav>
+</section>
+
+</div>
+</body>
+</html>

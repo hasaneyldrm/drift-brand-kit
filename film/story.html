@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drift: one night</title>
+<style>
+  @font-face { font-family: Figtree; src: url(../fonts/figtree.woff2) format("woff2"); font-weight: 300 900; }
+  :root { --ink: #1B2350; --ink-2: #5E6688; --lilac: #7B61F2; --lilac-soft: #EFEBFF; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; font-family: Figtree, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  #sky, #stars, #world { position: absolute; inset: 0; }
+  #stars { opacity: 0; background:
+    radial-gradient(1.5px 1.5px at 8% 14%, #fff, transparent), radial-gradient(1px 1px at 18% 62%, #fff, transparent),
+    radial-gradient(2px 2px at 27% 22%, #fff, transparent), radial-gradient(1px 1px at 36% 84%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 62% 10%, #fff, transparent), radial-gradient(1px 1px at 71% 70%, #fff, transparent),
+    radial-gradient(2px 2px at 83% 30%, #fff, transparent), radial-gradient(1px 1px at 92% 78%, #fff, transparent),
+    radial-gradient(1px 1px at 48% 92%, #fff, transparent), radial-gradient(1.5px 1.5px at 56% 40%, #fff, transparent),
+    radial-gradient(1px 1px at 4% 88%, #fff, transparent), radial-gradient(1.5px 1.5px at 96% 6%, #fff, transparent),
+    radial-gradient(1px 1px at 12% 40%, #fff, transparent), radial-gradient(1.5px 1.5px at 78% 52%, #fff, transparent); }
+  .abs { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
+  .cloud { height: auto; }
+
+  /* the feed that keeps someone up */
+  #feed { left: 660px; width: 600px; }
+  .post { display: flex; align-items: center; gap: 24px; height: 128px; margin-bottom: 24px; padding: 0 32px 0 20px; border-radius: 36px;
+    background: rgba(255, 255, 255, .92); box-shadow: 0 16px 40px rgba(20, 30, 80, .12); }
+  .post img { width: 88px; height: 88px; }
+  .post b { display: block; font-size: 32px; font-weight: 650; color: var(--ink); letter-spacing: -.02em; }
+  .post small { display: block; margin-top: 4px; font-size: 22px; color: var(--ink-2); }
+  .post i { margin-left: auto; width: 64px; height: 64px; border-radius: 32px; background: var(--lilac-soft); display: grid; place-items: center; color: var(--lilac); font-style: normal; }
+
+  #feedwrap { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 300px, #000 480px); mask-image: linear-gradient(180deg, transparent 0, transparent 300px, #000 480px); }
+  .worry { height: 72px; padding: 0 32px; border-radius: 36px; display: flex; align-items: center; font-size: 30px; font-weight: 600; color: var(--ink);
+    background: rgba(255, 255, 255, .94); box-shadow: 0 12px 32px rgba(20, 30, 80, .14); white-space: nowrap; transform-origin: 50% 50%; }
+
+  #headline { left: 0; width: 1920px; top: 0; text-align: center; color: #fff; font-size: 104px; font-weight: 700; letter-spacing: -.045em; line-height: 1;
+    text-shadow: 0 2px 24px rgba(20, 40, 120, .25); }
+  #headline span { position: absolute; left: 0; right: 0; }
+
+  /* liquid glass */
+  .glass { position: absolute; overflow: hidden;
+    -webkit-backdrop-filter: var(--refract) blur(1.5px) saturate(160%); backdrop-filter: var(--refract) blur(1.5px) saturate(160%);
+    background: rgba(255, 255, 255, var(--tint, .16));
+    box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .95), inset 0 -1px 0 rgba(255, 255, 255, .35), inset 0 0 0 1px rgba(255, 255, 255, .45),
+      inset 0 0 40px rgba(255, 255, 255, .18), 0 24px 60px rgba(20, 30, 80, .16); }
+  #clock { left: 840px; top: 72px; width: 240px; height: 72px; border-radius: 36px; display: grid; place-items: center;
+    color: #fff; font-size: 30px; font-weight: 650; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  #clock span { position: absolute; }
+
+  #lens .row { position: absolute; inset: 0; display: flex; align-items: center; gap: 28px; padding: 0 48px; }
+  #lens .row small { font-size: 26px; font-weight: 600; color: var(--ink-2); width: 136px; font-variant-numeric: tabular-nums; }
+  #lens .row b { font-size: 48px; font-weight: 650; color: var(--ink); letter-spacing: -.03em; white-space: nowrap; }
+  .check { margin-left: auto; width: 64px; height: 64px; border-radius: 32px; display: grid; place-items: center; flex: none; }
+  .check svg { width: 32px; height: 32px; fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+  #days { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; justify-content: space-around; padding: 0 40px; }
+  #days span { width: 120px; text-align: center; font-size: 22px; font-weight: 600; color: rgba(27, 35, 80, .6); }
+  #days span.on { color: var(--lilac); }
+
+  #moon { width: 340px; height: 340px; filter: drop-shadow(0 30px 50px rgba(60, 40, 180, .35)); }
+  .wm { width: 120px; height: 120px; }
+  #caption { left: 0; width: 1920px; text-align: center; color: #fff; font-size: 40px; font-weight: 600; letter-spacing: -.02em; }
+  #caption small { display: block; margin-bottom: 12px; font-size: 26px; font-weight: 600; color: rgba(255, 255, 255, .7); font-variant-numeric: tabular-nums; }
+
+  #end { position: absolute; inset: 0; text-shadow: 0 2px 24px rgba(20, 40, 120, .25); display: grid; place-content: center; justify-items: center; gap: 24px; opacity: 0; color: #fff; }
+  #end img { width: 168px; height: 168px; border-radius: 38px; box-shadow: 0 24px 60px rgba(20, 30, 80, .3); }
+  #end b { font-size: 96px; font-weight: 700; letter-spacing: -.045em; line-height: 1; }
+  #end span { font-size: 30px; font-weight: 500; color: rgba(255, 255, 255, .92); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs id="defs"></defs></svg>
+
+<div id="sky"></div>
+<div id="stars"></div>
+<div id="world">
+  <img class="abs cloud" id="cl1" src="../img/cloud/c1.webp" style="width:420px" alt="">
+  <img class="abs cloud" id="cl2" src="../img/cloud/c3.webp" style="width:520px" alt="">
+  <img class="abs cloud" id="cl3" src="../img/cloud/c2.webp" style="width:360px" alt="">
+
+  <div id="feedwrap"><div class="abs" id="feed"></div></div>
+
+  <div class="abs worry" id="w1">Reply to Sam</div>
+  <div class="abs worry" id="w2">Rent is due Monday</div>
+  <div class="abs worry" id="w3">The 9 am meeting</div>
+
+  <img class="abs" id="moon" src="../img/moon/lilac.webp" alt="">
+  <img class="abs wm" data-wm src="../img/moon/mint.webp" alt="">
+  <img class="abs wm" data-wm src="../img/moon/blue.webp" alt="">
+  <img class="abs wm" data-wm src="../img/moon/peach.webp" alt="">
+  <img class="abs wm" data-wm src="../img/moon/violet.webp" alt="">
+
+  <div class="abs" id="headline"><span id="h1">Another late night</span><span id="h2">Tonight, start small</span><span id="h3">Every night becomes a moon</span></div>
+  <div class="abs" id="caption"><small>10:45 pm</small>Lights out</div>
+</div>
+
+<div class="glass" id="clock" data-static><span id="ck-a"></span><span id="ck-b"></span></div>
+
+<div class="glass" id="lens">
+  <div class="row" data-step><small>Tonight</small><b>Four small steps</b></div>
+  <div class="row" data-step><small>9:45 pm</small><b>Dim the lights</b><span class="check"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span></div>
+  <div class="row" data-step><small>10:15 pm</small><b>Phone to the hallway</b><span class="check"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span></div>
+  <div class="row" data-step><small>10:30 pm</small><b>Two-minute worry list</b><span class="check"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span></div>
+  <div id="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span class="on">Fri</span></div>
+</div>
+
+<div id="end"><img src="../img/brand/icon-512.png" alt=""><b>Drift</b><span>Sleep a little better, every night</span></div>
+
+<script>
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const io = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const out = x => 1 - Math.pow(1 - clamp(x), 3);
+const mix = (a, b, k) => a + (b - a) * k;
+const seg = (t, a, b) => io((t - a) / (b - a));           // eased 0→1 between a and b
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const rgbOf = c => c.startsWith('#') ? hex(c) : c.match(/\d+/g).map(Number);
+const mixc = (a, b, k) => { const A = rgbOf(a), B = rgbOf(b); return `rgb(${A.map((v, i) => Math.round(mix(v, B[i], k))).join(',')})`; };
+const $ = id => document.getElementById(id);
+const place = (el, x, y, s = 1, o = 1) => { el.style.transform = `translate(${x}px,${y}px) scale(${s})`; el.style.opacity = o; };
+
+// ---- beats (seconds) ----
+const B = {
+  lensIn: [0.9, 2.3], feedStop: 2.6,
+  toCard: [4.0, 5.0], h2: [4.2, 7.0],
+  step1: 5.6, dim: [6.0, 7.0],
+  step2: 8.0, phone: [8.6, 9.6],
+  step3: 10.4, worry: [10.8, 12.6],
+  toMoon: [13.4, 14.6], night: [13.2, 14.8], moonUp: [13.6, 15.0],
+  morning: [17.4, 18.6], toWeek: [17.6, 18.8], moonToSlot: [18.0, 19.4], h3: [18.4, 21.4],
+  out: [21.6, 22.4], end: [22.2, 23.2]
+};
+window.DURATION = 25;
+
+// ---- the lens: one piece of glass that changes shape through the night ----
+const SHAPES = {
+  pill:  { x: 960, y: 640, w: 640,  h: 152, r: 76 },
+  card:  { x: 960, y: 640, w: 900,  h: 200, r: 56 },
+  orb:   { x: 960, y: 520, w: 420,  h: 420, r: 210 },
+  week:  { x: 960, y: 600, w: 1000, h: 220, r: 64 },
+};
+const lerpShape = (a, b, k) => ({ x: mix(a.x, b.x, k), y: mix(a.y, b.y, k), w: mix(a.w, b.w, k), h: mix(a.h, b.h, k), r: mix(a.r, b.r, k) });
+function lensAt(t) {
+  let s = { ...SHAPES.pill };
+  const kin = seg(t, ...B.lensIn); s.x = mix(-420, 960, kin);
+  if (t >= B.toCard[0]) s = lerpShape(SHAPES.pill, SHAPES.card, seg(t, ...B.toCard));
+  if (t >= B.toMoon[0]) s = lerpShape(SHAPES.card, SHAPES.orb, seg(t, ...B.toMoon));
+  if (t >= B.toWeek[0]) s = lerpShape(SHAPES.orb, SHAPES.week, seg(t, ...B.toWeek));
+  return s;
+}
+
+// displacement map for a rounded rect: the rim bends what is behind it, like the edge of a lens
+function sdf(x, y, w, h, r) {
+  const qx = Math.abs(x - w / 2) - (w / 2 - r), qy = Math.abs(y - h / 2) - (h / 2 - r);
+  return Math.min(Math.max(qx, qy), 0) + Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) - r;
+}
+function mapURL(w, h, r, bezel) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const ctx = c.getContext('2d'), img = ctx.createImageData(w, h), d = img.data;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4, px = x + .5, py = y + .5, dist = -sdf(px, py, w, h, r);
+    let dx = 0, dy = 0;
+    if (dist > 0 && dist < bezel) {
+      let nx = sdf(px + .5, py, w, h, r) - sdf(px - .5, py, w, h, r), ny = sdf(px, py + .5, w, h, r) - sdf(px, py - .5, w, h, r);
+      const len = Math.hypot(nx, ny) || 1, k = 1 - dist / bezel, m = k * k * (3 - 2 * k);
+      dx = nx / len * m; dy = ny / len * m;
+    }
+    d[i] = 128 + dx * 127; d[i + 1] = 128 + dy * 127; d[i + 2] = 128; d[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0); return c.toDataURL();
+}
+const filters = new Map(); let fid = 0;
+function filterFor(w, h, r) {
+  w = Math.round(w / 4) * 4; h = Math.round(h / 4) * 4; r = Math.min(Math.round(r / 2) * 2, h / 2, w / 2);
+  const key = `${w}x${h}x${r}`;
+  if (filters.has(key)) return filters.get(key);
+  const bezel = Math.min(40, h / 2 - 1), k = bezel * 2.4, id = `g${++fid}`;
+  const f = document.createElementNS('http://www.w3.org/2000/svg', 'filter');
+  f.id = id;
+  for (const [a, v] of Object.entries({ x: 0, y: 0, width: w, height: h, filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' })) f.setAttribute(a, v);
+  f.innerHTML = `<feImage href="${mapURL(w, h, r, bezel)}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="${k}" xChannelSelector="R" yChannelSelector="G" result="dr"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="${k * 1.08}" xChannelSelector="R" yChannelSelector="G" result="dg"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="${k * 1.16}" xChannelSelector="R" yChannelSelector="G" result="db"/>
+    <feColorMatrix in="dr" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+    <feColorMatrix in="dg" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+    <feColorMatrix in="db" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+    <feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen"/>`;
+  $('defs').appendChild(f);
+  const v = { url: `url(#${id})`, w, h, r }; filters.set(key, v); return v;
+}
+
+// ---- world ----
+const POSTS = [['peach', 'One more video', 'Autoplay in 3'], ['blue', 'You might also like', '12 new clips'], ['violet', 'Still watching?', 'Next episode'],
+  ['mint', 'Trending tonight', '2.4k watching'], ['peach', 'One more video', 'Autoplay in 3'], ['blue', 'Up next', 'Starts in 5'],
+  ['violet', 'New for you', 'Just posted'], ['mint', 'Keep scrolling', '18 more'], ['peach', 'One more video', 'Autoplay in 3'], ['blue', 'Still watching?', 'Next episode']];
+$('feed').innerHTML = [...POSTS, ...POSTS].map(([m, b, s]) =>
+  `<div class="post"><img src="../img/moon/${m}.webp" alt=""><span><b>${b}</b><small>${s}</small></span><i>▶</i></div>`).join('');
+$('feed').querySelectorAll('i').forEach(i => i.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5.5v13l10-6.5Z" fill="currentColor"/></svg>');
+const POST_H = 152, LOOP = POSTS.length * POST_H;
+function feedOffset(t) {          // scrolls fast, then the glass arrives and the scroll eases to a stop
+  const v = 420, stop = B.feedStop, dec = 1.2;
+  if (t < stop) return v * t;
+  const d = Math.min(t - stop, dec); return v * stop + v * (d - d * d / (2 * dec));
+}
+const clock = t => t < 3.6 ? '11:52 pm' : t < B.step1 - .2 ? '9:30 pm' : t < B.step2 - .2 ? '9:45 pm' : t < B.step3 - .2 ? '10:15 pm' : t < B.toMoon[0] ? '10:30 pm' : t < B.morning[0] ? '10:45 pm' : '7:00 am';
+
+let lastClock = null, clockSince = 0;
+window.seek = function (t) {
+  // light: 1 evening, 0 night
+  let L = mix(.12, 1, seg(t, 3.3, 4.5));          // last night, then the next evening
+  L = mix(L, .62, seg(t, ...B.dim));
+  L = mix(L, 0, seg(t, ...B.night));
+  L = mix(L, .9, seg(t, ...B.morning));
+  const late = 0, dawn = seg(t, ...B.morning);
+  const top = mixc(mixc('#0E1334', '#4C8FE8', L), '#2B3E8C', late * .6), mid = mixc(mixc('#232A66', '#86B2F0', L), '#4A5CB0', late * .6),
+        low = mixc(mixc(mixc('#3B3F8A', '#E3ECFB', L), '#9FB0E6', late * .6), '#F7E4EC', dawn * .7);
+  $('sky').style.background = `linear-gradient(180deg, ${top} 0%, ${mid} 55%, ${low} 100%)`;
+  $('stars').style.opacity = clamp(1 - L * 1.6) * .9 + late * .5;
+
+  // clouds drift slowly; they dim at night
+  const co = mix(.25, .95, L);
+  const endk = 1 - .6 * seg(t, ...B.end);
+  place($('cl1'), -120 + t * 14, 170, 1, co * endk); place($('cl2'), 1480 - t * 10, 330, 1, co * .9); place($('cl3'), 220 + t * 8, 820, 1, co * .8);
+
+  // feed: scrolling behind the glass; phone goes to the hallway
+  const fy = -(feedOffset(t) % LOOP) + 40;
+  const gone = seg(t, ...B.phone);
+  place($('feed'), mix(0, -1500, gone), fy, 1, (t < B.toCard[0] ? 1 : mix(1, .45, seg(t, ...B.toCard))) * (1 - gone));
+
+  // headline beats
+  const hk = (a, b, t) => clamp((t - a) / .5) * clamp((b - t) / .5);
+  [['h1', .3, 3.6], ['h2', ...B.h2], ['h3', ...B.h3]].forEach(([id, a, b]) => {
+    const k = hk(a, b, t), el = $(id); el.style.opacity = io(k); el.style.transform = `translateY(${(1 - io(k)) * 24 + 180}px)`;
+  });
+  $('headline').style.transform = 'none';
+
+  // worries float in and are taken by the glass
+  [['w1', 1180, 860, 0], ['w2', 300, 820, .18], ['w3', 1260, 260, .36]].forEach(([id, x0, y0, d]) => {
+    const el = $(id), a = B.worry[0] + d, k = io((t - a) / 1.3), appear = out((t - (a - .6)) / .5);
+    const w = el.offsetWidth, h = el.offsetHeight, tx = 960 - w / 2, ty = 640 - h / 2;
+    place(el, mix(x0, tx, k), mix(y0, ty, k), mix(1, .35, k), appear * (1 - clamp((k - .7) / .3)));
+  });
+
+  // the moon rises behind the glass, then settles into the week
+  const up = seg(t, ...B.moonUp), toSlot = seg(t, ...B.moonToSlot);
+  const SLOT = i => 960 - 400 + i * 200;          // five slots across the week pill
+  const mx = mix(960, SLOT(4), toSlot), my = mix(mix(1240, 520, up), 584, toSlot), ms = mix(1, 120 / 340, toSlot);
+  place($('moon'), mx - 170, my - 170, ms, out((t - B.moonUp[0]) / .6));
+  document.querySelectorAll('[data-wm]').forEach((el, i) => {
+    const k = out((t - B.toWeek[1] + .35 - i * .1) / .5);
+    place(el, SLOT(i) - 60, 584 - 60 + (1 - k) * 30, 1, k);
+  });
+  const cap = clamp((t - B.moonUp[1] + .4) / .5) * clamp((B.morning[0] - t) / .5);
+  $('caption').style.transform = `translateY(${800 + (1 - io(cap)) * 16}px)`; $('caption').style.opacity = io(cap);
+
+  // the lens
+  const s = lensAt(t), f = filterFor(s.w, s.h, s.r), lens = $('lens');
+  Object.assign(lens.style, { left: `${Math.round(s.x - f.w / 2)}px`, top: `${Math.round(s.y - f.h / 2)}px`, width: `${f.w}px`, height: `${f.h}px`, borderRadius: `${f.r}px` });
+  lens.style.setProperty('--refract', f.url);
+  lens.style.setProperty('--tint', (mix(.14, .42, seg(t, ...B.toCard)) * (1 - .7 * seg(t, ...B.toMoon)) + .26 * seg(t, ...B.toWeek)).toFixed(3));
+  lens.style.opacity = 1 - seg(t, ...B.out);
+
+  // what the glass says
+  const beats = [B.toCard[0] + .5, B.step1, B.step2, B.step3, B.toMoon[0] - .1];
+  document.querySelectorAll('[data-step]').forEach((row, i) => {
+    const kin = out((t - beats[i] - .2) / .45), kout = io((t - beats[i + 1] + .1) / .3);
+    row.style.opacity = kin * (1 - kout); row.style.transform = `translateY(${(1 - kin) * 24 - kout * 24}px)`;
+    const c = row.querySelector('.check');
+    if (c) {   // the step gets done just before the next one arrives
+      const done = out((t - (beats[i + 1] - .9)) / .35);
+      c.style.background = `rgba(123,97,242,${done})`; c.style.boxShadow = `inset 0 0 0 2.5px rgba(27,35,80,${.18 * (1 - done)})`;
+      c.querySelector('svg').style.transform = `scale(${done})`;
+    }
+  });
+  $('days').style.opacity = out((t - B.toWeek[1] + .2) / .5);
+
+  // clock
+  const ck = clock(t); if (ck !== lastClock) { if (lastClock !== null) clockSince = t; $('ck-b').textContent = lastClock || ''; $('ck-a').textContent = ck; lastClock = ck; }
+  const ckk = out((t - clockSince) / .4);
+  $('ck-a').style.opacity = ckk; $('ck-a').style.transform = `translateY(${(1 - ckk) * 40}px)`;
+  $('ck-b').style.opacity = 1 - ckk; $('ck-b').style.transform = `translateY(${-ckk * 40}px)`;
+  $('clock').style.opacity = (t < .2 ? 0 : out((t - .2) / .5)) * (1 - seg(t, ...B.out));
+
+  // end
+  const ek = seg(t, ...B.end); $('end').style.opacity = ek; $('end').style.transform = `translateY(${(1 - ek) * 16}px)`;
+  const fade = 1 - seg(t, ...B.out);
+  $('moon').style.opacity *= fade; document.querySelectorAll('[data-wm]').forEach(el => el.style.opacity *= fade);
+};
+
+// clock pill gets one fixed filter
+{ const f = filterFor(240, 72, 36); $('clock').style.setProperty('--refract', f.url); }
+
+window.ready = Promise.all([...document.images].map(i => i.complete ? Promise.resolve() : new Promise(r => { i.onload = i.onerror = r; })))
+  .then(() => document.fonts.ready)
+  .then(() => { for (let t = 0; t < DURATION; t += 1 / 60) { const s = lensAt(t); filterFor(s.w, s.h, s.r); } })   // build every lens shape up front
+  .then(() => new Promise(r => setTimeout(r, 1500)))
+  .then(() => { lastClock = null; seek(0); return filters.size; });
+
+if (!navigator.webdriver) {
+  window.ready.then(() => { const t0 = performance.now(); (function loop() { seek(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })(); });
+}
+</script>
+</body>
+</html>

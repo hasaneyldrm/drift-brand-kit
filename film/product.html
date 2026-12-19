@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drift product film</title>
+<link rel="stylesheet" href="../app/screens.css">
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; }
+  body { background: #EEF0F7; }
+  #bg { position: absolute; inset: 0; }
+  #stars { position: absolute; inset: 0; opacity: 0;
+    background:
+      radial-gradient(1.5px 1.5px at 8% 14%, #fff, transparent), radial-gradient(1px 1px at 18% 62%, #fff, transparent),
+      radial-gradient(2px 2px at 27% 22%, #fff, transparent), radial-gradient(1px 1px at 36% 84%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 62% 10%, #fff, transparent), radial-gradient(1px 1px at 71% 70%, #fff, transparent),
+      radial-gradient(2px 2px at 83% 30%, #fff, transparent), radial-gradient(1px 1px at 92% 78%, #fff, transparent),
+      radial-gradient(1px 1px at 48% 92%, #fff, transparent), radial-gradient(1.5px 1.5px at 56% 40%, #fff, transparent),
+      radial-gradient(1px 1px at 4% 88%, #fff, transparent), radial-gradient(1.5px 1.5px at 96% 6%, #fff, transparent); }
+  .stage { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+  .slot { position: absolute; left: -195px; top: -422px; width: 390px; height: 844px; transform-origin: 50% 50%; will-change: transform, opacity; }
+  .slot .screen { border-radius: 56px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .7), 0 40px 80px rgba(20, 24, 60, .18), 0 8px 20px rgba(20, 24, 60, .08); }
+  .board { display: block; padding: 0; }
+
+  /* end card */
+  #end { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 24px; opacity: 0; color: #fff; }
+  #end img { width: 168px; height: 168px; border-radius: 38px; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
+  #end b { font-size: 88px; font-weight: 700; letter-spacing: -.045em; line-height: 1; }
+  #end span { font-size: 28px; font-weight: 500; color: rgba(255, 255, 255, .72); letter-spacing: -.01em; }
+
+  /* new screens */
+  .orb-hero { position: absolute; z-index: 2; left: 75px; top: 150px; width: 240px; height: 240px; filter: drop-shadow(0 28px 36px rgba(60, 50, 160, .28)); }
+  .wheel { position: relative; margin: 28px 20px 0; height: 300px; border-radius: 28px; background: #fff; overflow: hidden; box-shadow: var(--glow); }
+  .wheel .band { position: absolute; left: 12px; right: 12px; top: 122px; height: 56px; border-radius: 18px; background: var(--lilac-soft); }
+  .wheel .list { position: absolute; left: 0; right: 0; top: 122px; }
+  .wheel .row { height: 56px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 26px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .wheel .row small { font-size: 17px; font-weight: 500; color: var(--ink-2); }
+  .wheel::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0) 34%, rgba(255,255,255,0) 66%, #fff 100%); }
+  .note { margin: 20px 28px 0; font-size: 15px; line-height: 1.45; color: var(--ink-2); text-align: center; }
+  .note b { color: var(--ink); font-weight: 600; }
+  .fill-orb { position: relative; z-index: 3; width: 220px; height: 220px; margin: 36px auto 0; }
+  .fill-orb img { width: 100%; height: 100%; filter: drop-shadow(0 24px 32px rgba(60, 50, 160, .26)); }
+  .plan-list { position: relative; z-index: 3; display: grid; gap: 8px; margin: 36px 20px 0; }
+  .plan-row { display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 16px 0 8px; border-radius: 20px; background: #fff; box-shadow: 0 2px 8px rgba(27, 35, 80, .05); }
+  .plan-row .ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--lilac-soft); color: var(--lilac); }
+  .plan-row b { font-size: 15px; font-weight: 600; }
+  .plan-row time { margin-left: auto; font-size: 15px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .step { position: relative; }
+  .step b { flex: none; position: relative; }
+  .step time { margin-left: auto; }
+  .step.done b { text-decoration: none; }
+  .step b::after { content: ""; position: absolute; left: 0; top: 52%; height: 1.5px; width: var(--strike, 0%); background: rgba(154, 160, 186, .8); }
+  .cell img { transform-origin: 50% 50%; }
+  .tick svg { transform: scale(0); }
+  .option .tick { color: #fff; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="4"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M8 3h8l3 8H5Z"/><path d="M12 11v7M8 21h8"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></symbol>
+</svg>
+
+<div id="bg"></div>
+<div id="stars"></div>
+<div class="stage" id="stage">
+
+<!-- 0 Welcome -->
+<div class="slot"><section class="screen" id="s-welcome">
+  <div class="sky sky-tall"><img class="cloud c-a" src="../img/cloud/c2.webp" alt=""><img class="cloud c-b" src="../img/cloud/c1.webp" alt=""></div>
+  <div class="status light"><b>9:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+  <img class="orb-hero" data-bob src="../img/moon/lilac.webp" alt="">
+  <div class="sheet">
+    <img class="icon" src="../img/brand/icon-192.png" alt="">
+    <h1>Sleep a little better, every night</h1>
+    <p>Three questions, then a bedtime plan that fits your evenings.</p>
+    <div class="btn primary" data-press>Get started</div>
+    <div class="link">I already have an account</div>
+  </div>
+</section></div>
+
+<!-- 1 Question 1 -->
+<div class="slot"><section class="screen" data-pick="1">
+  <div class="sky sky-short"></div>
+  <div class="status light"><b>9:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+  <div class="topbar"><span class="round glassy"><svg><use href="#i-back"/></svg></span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div><span class="round ghost"></span></div>
+  <div class="q-head"><small>Question 1 of 3</small><h2>What keeps you up most nights?</h2></div>
+  <div class="options">
+    <div class="option"><img src="../img/moon/violet.webp" alt=""><span><b>Racing thoughts</b><small>Hard to switch off</small></span><i class="tick"><svg><use href="#i-check"/></svg></i></div>
+    <div class="option"><img src="../img/moon/peach.webp" alt=""><span><b>One more video</b><small>The phone comes to bed</small></span><i class="tick"><svg><use href="#i-check"/></svg></i></div>
+    <div class="option"><img src="../img/moon/blue.webp" alt=""><span><b>Light and noise</b><small>The room never gets calm</small></span><i class="tick"><svg><use href="#i-check"/></svg></i></div>
+  </div>
+  <div class="bottom"><div class="btn primary" data-press>Continue</div></div>
+</section></div>
+
+<!-- 2 Question 2 -->
+<div class="slot"><section class="screen" data-pick="1">
+  <div class="sky sky-short"></div>
+  <div class="status light"><b>9:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+  <div class="topbar"><span class="round glassy"><svg><use href="#i-back"/></svg></span><div class="dots"><i class="on"></i><i class="on"></i><i></i><i></i></div><span class="round ghost"></span></div>
+  <div class="q-head"><small>Question 2 of 3</small><h2>When do you usually fall asleep?</h2></div>
+  <div class="options">
+    <div class="option"><img src="../img/moon/mint.webp" alt=""><span><b>Before 11 pm</b><small>Early, most nights</small></span><i class="tick"><svg><use href="#i-check"/></svg></i></div>
+    <div class="option"><img src="../img/moon/blue.webp" alt=""><span><b>11 pm to 1 am</b><small>Somewhere around midnight</small></span><i class="tick"><svg><use href="#i-check"/></svg></i></div>
+    <div class="option"><img src="../img/moon/violet.webp" alt=""><span><b>After 1 am</b><small>Late, and it varies</small></span><i class="tick"><svg><use href="#i-check"/></svg></i></div>
+  </div>
+  <div class="bottom"><div class="btn primary" data-press>Continue</div></div>
+</section></div>
+
+<!-- 3 Wake time -->
+<div class="slot"><section class="screen" id="s-wake">
+  <div class="sky sky-short"></div>
+  <div class="status light"><b>9:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+  <div class="topbar"><span class="round glassy"><svg><use href="#i-back"/></svg></span><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><span class="round ghost"></span></div>
+  <div class="q-head"><small>Question 3 of 3</small><h2>When do you want to wake up?</h2></div>
+  <div class="wheel"><div class="band"></div><div class="list" id="wheel">
+    <div class="row">5:30<small>am</small></div><div class="row">5:45<small>am</small></div><div class="row">6:00<small>am</small></div><div class="row">6:15<small>am</small></div>
+    <div class="row">6:30<small>am</small></div><div class="row">6:45<small>am</small></div><div class="row">7:00<small>am</small></div><div class="row">7:15<small>am</small></div>
+    <div class="row">7:30<small>am</small></div><div class="row">7:45<small>am</small></div><div class="row">8:00<small>am</small></div>
+  </div></div>
+  <p class="note">Lights out at <b>10:45 pm</b> gives you eight hours</p>
+  <div class="bottom"><div class="btn primary" data-press>Build my plan</div></div>
+</section></div>
+
+<!-- 4 Building -->
+<div class="slot"><section class="screen" id="s-build">
+  <div class="sky sky-full"><img class="cloud c-c" src="../img/cloud/c3.webp" alt=""></div>
+  <div class="status light"><b>9:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+  <div class="topbar"><span class="round ghost"></span><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><span class="round ghost"></span></div>
+  <h2 class="on-sky">Your evening is taking shape</h2>
+  <div class="fill-orb"><img id="phase" src="../img/moon/lilac.webp" alt=""></div>
+  <div class="plan-list">
+    <div class="plan-row" data-row><span class="ic"><svg><use href="#i-lamp"/></svg></span><b>Dim the lights</b><time>9:45 pm</time></div>
+    <div class="plan-row" data-row><span class="ic"><svg><use href="#i-phone"/></svg></span><b>Phone to the hallway</b><time>10:15 pm</time></div>
+    <div class="plan-row" data-row><span class="ic"><svg><use href="#i-moon"/></svg></span><b>Lights out</b><time>10:45 pm</time></div>
+    <div class="plan-row" data-row><span class="ic"><svg><use href="#i-sun"/></svg></span><b>Wake up</b><time>7:00 am</time></div>
+  </div>
+</section></div>
+
+<!-- 5 Tonight -->
+<div class="slot"><section class="screen" id="s-tonight">
+  <div class="sky sky-head"><img class="cloud c-d" src="../img/cloud/c2.webp" alt=""></div>
+  <div class="status light"><b>9:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+  <div class="head"><span class="brand">Drift</span><span class="round glassy"><svg><use href="#i-bell"/></svg></span></div>
+  <div class="week glass-card">
+    <div class="day"><small>Mon</small><img src="../img/moon/mint.webp" alt=""><em>8</em></div>
+    <div class="day"><small>Tue</small><img src="../img/moon/blue.webp" alt=""><em>9</em></div>
+    <div class="day"><small>Wed</small><img src="../img/moon/peach.webp" alt=""><em>10</em></div>
+    <div class="day"><small>Thu</small><img src="../img/moon/violet.webp" alt=""><em>11</em></div>
+    <div class="day today"><small>Fri</small><span class="empty"></span><em>12</em></div>
+    <div class="day"><small>Sat</small><span class="empty"></span><em>13</em></div>
+    <div class="day"><small>Sun</small><span class="empty"></span><em>14</em></div>
+  </div>
+  <div class="greet"><h3>Good evening, Mia</h3><small>Friday, December 12</small></div>
+  <div class="orb-wrap"><img class="orb" data-bob src="../img/moon/lilac.webp" alt=""><div class="orb-text"><b id="count">1 h 00 min</b></div></div>
+  <div class="steps">
+    <div class="step done" style="--strike:100%"><span class="ic"><svg><use href="#i-lamp"/></svg></span><b>Dim the lights</b><time>9:45</time></div>
+    <div class="step now" id="st2"><span class="ic"><svg><use href="#i-phone"/></svg></span><b>Phone to the hallway</b><time>10:15</time></div>
+    <div class="step" id="st3"><span class="ic"><svg><use href="#i-pen"/></svg></span><b>Two-minute worry list</b><time>10:30</time></div>
+  </div>
+  <nav class="tabbar">
+    <span class="tab on"><svg><use href="#i-moon"/></svg>Tonight</span><span class="tab"><svg><use href="#i-cal"/></svg>Nights</span>
+    <span class="tab"><svg><use href="#i-wave"/></svg>Sounds</span><span class="tab"><svg><use href="#i-user"/></svg>You</span>
+  </nav>
+</section></div>
+
+<!-- 6 Nights -->
+<div class="slot"><section class="screen" id="s-nights">
+  <div class="sky sky-short"></div>
+  <div class="status light"><b>9:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+  <div class="head"><span class="brand">Nights</span><span class="round glassy"><svg><use href="#i-cal"/></svg></span></div>
+  <div class="month glass-card">
+    <div class="month-top"><b>December</b><small id="ncount">0 nights</small></div>
+    <div class="dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+    <div class="grid" id="ngrid"></div>
+  </div>
+  <div class="summary">
+    <div class="sum-card"><small>On plan</small><b><em id="onplan" style="font-style:normal">0</em> <span>of 11</span></b></div>
+    <div class="sum-card"><small>Avg. lights out</small><b>10:52</b></div>
+  </div>
+  <div class="legend">
+    <span class="pill" style="--c:#5CC8A8"><i></i>Rested</span><span class="pill" style="--c:#5B9BEA"><i></i>On plan</span>
+    <span class="pill" style="--c:#F2A27E"><i></i>Late</span><span class="pill" style="--c:#8E6FE0"><i></i>Restless</span>
+  </div>
+  <nav class="tabbar">
+    <span class="tab"><svg><use href="#i-moon"/></svg>Tonight</span><span class="tab on"><svg><use href="#i-cal"/></svg>Nights</span>
+    <span class="tab"><svg><use href="#i-wave"/></svg>Sounds</span><span class="tab"><svg><use href="#i-user"/></svg>You</span>
+  </nav>
+</section></div>
+
+</div>
+
+<div id="end"><img src="../img/brand/icon-512.png" alt=""><b>Drift</b><span>Sleep a little better, every night</span></div>
+
+<script>
+// ---- timeline ----
+const HOLD = [1.5, 1.6, 1.5, 1.7, 1.9, 2.0, 2.3];   // seconds each screen rests at the top of the arc
+const MOVE = 0.7;                                   // travel between two screens
+const INTRO = 0.9, OUTRO = 2.6;
+const arrive = []; { let t = INTRO; for (let i = 0; i < HOLD.length; i++) { arrive.push(t); t += HOLD[i] + MOVE; } }
+const LAST_LEAVE = arrive[6] + HOLD[6];
+window.DURATION = LAST_LEAVE + OUTRO;
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };   // in-out cubic
+const out = x => 1 - Math.pow(1 - clamp(x), 3);
+const mix = (a, b, k) => a + (b - a) * k;
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mixc = (a, b, k) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(mix(v, B[i], k))).join(',')})`; };
+
+// position along the moon's path: s is a continuous screen index
+function pathIndex(t) {
+  if (t < INTRO) return -1 + ease(t / INTRO);
+  for (let i = 0; i < HOLD.length; i++) {
+    const a = arrive[i], h = a + HOLD[i];
+    if (t < h) return i;
+    if (i < HOLD.length - 1 && t < h + MOVE) return i + ease((t - h) / MOVE);
+  }
+  return 6 + ease((t - LAST_LEAVE) / 1.3) * 2.2;
+}
+
+const slots = [...document.querySelectorAll('.slot')];
+
+// nights grid
+const NIGHTS = ['mint','blue','blue','peach','mint','violet','blue','mint','blue','peach','violet'];
+const grid = document.getElementById('ngrid');
+grid.innerHTML = '<span class="cell"></span>' + Array.from({ length: 31 }, (_, i) => i < 11
+  ? `<span class="cell"><img src="../img/moon/${NIGHTS[i]}.webp" alt=""><em>${i + 1}</em></span>`
+  : `<span class="cell${i === 11 ? ' today' : ''}"><i></i><em>${i + 1}</em></span>`).join('');
+const nightImgs = [...grid.querySelectorAll('img')];
+
+function pick(screen, k) {               // k: 0 → 1 selection progress on option index data-pick
+  const idx = +screen.dataset.pick, opt = screen.querySelectorAll('.option')[idx], tick = opt.querySelector('.tick');
+  const lil = `rgba(156,136,247,${k})`;
+  opt.style.boxShadow = `inset 0 0 0 ${mix(1.5, 2, k)}px ${k > 0 ? lil : 'transparent'}, 0 12px 32px rgba(123,97,242,${mix(.14, .24, k)})`;
+  opt.querySelector('img').style.transform = `rotate(${-8 * k}deg)`;
+  tick.style.background = k > 0 ? `rgba(123,97,242,${k})` : 'transparent';
+  tick.style.boxShadow = `inset 0 0 0 1.5px rgba(220,221,234,${1 - k})`;
+  tick.style.color = '#fff';
+  tick.querySelector('svg').style.transform = `scale(${k})`;
+}
+function press(btn, a, at) {             // short press: scale .97 and back
+  const d = a - at, k = d < 0 || d > .28 ? 0 : Math.sin(Math.PI * d / .28);
+  btn.style.transform = `scale(${1 - .03 * k})`;
+}
+
+window.seek = function (t) {
+  const s = pathIndex(t);
+
+  // sky: evening paper to night
+  const night = clamp((s + 0.5) / 7);
+  const tone = (stops, k) => { const n = stops.length - 1, i = Math.min(n - 1, Math.floor(k * n)); return mixc(stops[i], stops[i + 1], k * n - i); };
+  const low = tone(['#F4F5FA', '#C9D6F4', '#7E8FD6', '#3A3F86'], night);
+  const high = tone(['#E4E8F4', '#A9BCEB', '#4D5AA8', '#14183E'], night);
+  document.getElementById('bg').style.background = `radial-gradient(120% 90% at 50% 110%, ${low} 0%, ${high} 72%)`;
+  document.getElementById('stars').style.opacity = clamp((night - .55) / .45) * .9;
+
+  slots.forEach((el, i) => {
+    const u = i - s;                                  // >0: still rising on the right, <0: setting on the left
+    const au = Math.abs(u);
+    const x = u * 560, y = 70 * u * u + 20, sc = 1.08 - .2 * Math.min(au, 1.6), r = u * 7;
+    el.style.transform = `translate(${x}px, ${y}px) rotate(${r}deg) scale(${sc})`;
+    el.style.opacity = clamp(1.9 - au);
+    el.style.zIndex = 100 - Math.round(au * 10);
+    el.style.filter = au > .05 ? `brightness(${1 - .1 * Math.min(au, 1.5)})` : 'none';
+  });
+
+  // inner moments, timed from each screen's arrival
+  const a = i => t - arrive[i];
+  // 0 welcome
+  document.querySelectorAll('[data-bob]').forEach(img => img.style.transform = `translateY(${Math.sin(t * 1.6) * 6}px)`);
+  press(slots[0].querySelector('[data-press]'), a(0), 1.05);
+  // 1, 2 questions
+  pick(slots[1].querySelector('.screen'), out((a(1) - .45) / .35)); press(slots[1].querySelector('[data-press]'), a(1), 1.2);
+  pick(slots[2].querySelector('.screen'), out((a(2) - .4) / .35));  press(slots[2].querySelector('[data-press]'), a(2), 1.15);
+  // 3 wheel: 6:00 → 7:00
+  const wk = ease((a(3) + .3) / 1.2);
+  document.getElementById('wheel').style.transform = `translateY(${-56 * mix(2, 6, wk)}px)`;
+  press(slots[3].querySelector('[data-press]'), a(3), 1.35);
+  // 4 building: moon fills from crescent, rows arrive
+  const fk = ease((a(4) + .2) / 1.6);
+  const off = mix(36, 130, fk);  // shadow circle moves off to the right
+  document.getElementById('phase').style.webkitMaskImage = document.getElementById('phase').style.maskImage =
+    `radial-gradient(circle at ${50 + off}% 42%, transparent 46%, #000 46.6%)`;
+  slots[4].querySelectorAll('[data-row]').forEach((row, j) => {
+    const k = out((a(4) - .1 - j * .26) / .4);
+    row.style.opacity = k; row.style.transform = `translateY(${(1 - k) * 12}px)`;
+  });
+  // 5 tonight: step 2 is struck, step 3 becomes now, countdown ticks
+  const sk = ease((a(5) - .5) / .5);
+  const st2 = document.getElementById('st2'), st3 = document.getElementById('st3');
+  st2.style.setProperty('--strike', `${sk * 100}%`);
+  st2.querySelector('b').style.color = mixc('#1B2350', '#9AA0BA', sk);
+  st2.querySelector('.ic').style.background = mixc('#EFEBFF', '#E7F6F1', sk);
+  st2.querySelector('.ic').style.color = mixc('#7B61F2', '#45B39D', sk);
+  st2.style.boxShadow = `inset 0 0 0 1.5px rgba(156,136,247,${1 - sk}), 0 2px 8px rgba(27,35,80,.04)`;
+  st3.style.boxShadow = `inset 0 0 0 1.5px rgba(156,136,247,${sk}), 0 ${2 + 10 * sk}px ${8 + 24 * sk}px rgba(123,97,242,${.04 + .1 * sk})`;
+  document.getElementById('count').textContent = a(5) < .9 ? '1 h 00 min' : a(5) < 1.4 ? '45 min' : '30 min';
+  // 6 nights: moons settle into the calendar one by one
+  let shown = 0;
+  nightImgs.forEach((img, j) => {
+    const k = out((a(6) + .2 - j * .1) / .32);
+    if (k > .5) shown++;
+    img.style.opacity = k; img.style.transform = `scale(${mix(.4, 1, k)}) translateY(${(1 - k) * -10}px)`;
+  });
+  document.getElementById('ncount').textContent = `${shown} night${shown === 1 ? '' : 's'}`;
+  document.getElementById('onplan').textContent = Math.round(8 * clamp(shown / 11));
+
+  // end card
+  const ek = ease((t - LAST_LEAVE - .7) / 1.0);
+  const end = document.getElementById('end');
+  end.style.opacity = ek; end.style.transform = `translateY(${(1 - ek) * 16}px)`;
+};
+
+window.ready = Promise.all([...document.images].map(i => i.complete ? i.decode().catch(() => {}) : new Promise(r => { i.onload = i.onerror = r; })))
+  .then(() => document.fonts.ready).then(() => { seek(0); return true; });
+
+// live preview: open the page alone and it plays
+if (!navigator.webdriver) {
+  const t0 = performance.now();
+  (function loop() { seek(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })();
+}
+</script>
+</body>
+</html>

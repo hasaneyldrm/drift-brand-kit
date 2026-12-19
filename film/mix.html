@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drift: story and product</title>
+<link rel="stylesheet" href="../app/screens.css">
+<style>
+  :root { --ink: #1B2350; --ink-2: #5E6688; --lilac: #7B61F2; --lilac-soft: #EFEBFF; }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; font-family: Figtree, system-ui, sans-serif; }
+  #sky, #stars { position: absolute; inset: 0; }
+  #stars { opacity: 0; background:
+    radial-gradient(1.5px 1.5px at 8% 14%, #fff, transparent), radial-gradient(1px 1px at 18% 62%, #fff, transparent),
+    radial-gradient(2px 2px at 27% 22%, #fff, transparent), radial-gradient(1px 1px at 36% 84%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 62% 10%, #fff, transparent), radial-gradient(1px 1px at 71% 70%, #fff, transparent),
+    radial-gradient(2px 2px at 83% 30%, #fff, transparent), radial-gradient(1px 1px at 92% 78%, #fff, transparent),
+    radial-gradient(1px 1px at 48% 92%, #fff, transparent), radial-gradient(1.5px 1.5px at 56% 40%, #fff, transparent); }
+  .abs { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
+  .cl { height: auto; }
+
+  #feedwrap { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 340px, #000 540px); mask-image: linear-gradient(180deg, transparent 0, transparent 340px, #000 540px); }
+  #feed { left: 660px; width: 600px; }
+  .post { display: flex; align-items: center; gap: 24px; height: 128px; margin-bottom: 24px; padding: 0 32px 0 20px; border-radius: 36px;
+    background: rgba(255, 255, 255, .92); box-shadow: 0 16px 40px rgba(20, 30, 80, .12); }
+  .post img { width: 88px; height: 88px; }
+  .post b { display: block; font-size: 32px; font-weight: 650; color: var(--ink); letter-spacing: -.02em; }
+  .post small { display: block; margin-top: 4px; font-size: 22px; color: var(--ink-2); }
+
+  #open { left: 0; width: 1920px; top: 0; text-align: center; color: #fff; font-size: 104px; font-weight: 700; letter-spacing: -.045em; line-height: 1; text-shadow: 0 2px 24px rgba(20, 40, 120, .25); }
+  .hl { left: 200px; width: 760px; color: #fff; font-size: 96px; font-weight: 700; letter-spacing: -.045em; line-height: 1.02; text-wrap: balance; text-shadow: 0 2px 24px rgba(20, 40, 120, .25); }
+  .hl small { display: block; margin-bottom: 24px; font-size: 30px; font-weight: 600; letter-spacing: -.01em; color: rgba(255, 255, 255, .78); font-variant-numeric: tabular-nums; }
+
+  .glass { position: absolute; overflow: hidden;
+    -webkit-backdrop-filter: var(--refract) blur(1.5px) saturate(160%); backdrop-filter: var(--refract) blur(1.5px) saturate(160%);
+    background: rgba(255, 255, 255, var(--tint, .16));
+    box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .95), inset 0 -1px 0 rgba(255, 255, 255, .35), inset 0 0 0 1px rgba(255, 255, 255, .45),
+      inset 0 0 40px rgba(255, 255, 255, .18), 0 30px 80px rgba(20, 30, 80, .22); }
+  #clock { left: 840px; top: 72px; width: 240px; height: 72px; border-radius: 36px; display: grid; place-items: center; color: #fff; font-size: 30px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  #clock span { position: absolute; }
+
+  /* the app inside the glass */
+  #app { position: absolute; left: 50%; top: 50%; width: 390px; height: 844px; margin: -422px 0 0 -195px; border-radius: 54px; overflow: hidden; opacity: 0; }
+  #app .screen { position: absolute; left: 0; top: 0; }
+  .tick svg { transform: scale(0); }
+  .option .tick { color: #fff; }
+  .step b { flex: none; position: relative; }
+  .step time { margin-left: auto; }
+  .step.done b { text-decoration: none; }
+  .step b::after { content: ""; position: absolute; left: 0; top: 52%; height: 1.5px; width: var(--strike, 0%); background: rgba(154, 160, 186, .8); }
+  #icon { width: 200px; height: 200px; border-radius: 46px; }
+
+  #end { position: absolute; left: 0; width: 1920px; top: 700px; text-align: center; color: #fff; opacity: 0; text-shadow: 0 2px 24px rgba(20, 40, 120, .25); }
+  #end b { display: block; font-size: 96px; font-weight: 700; letter-spacing: -.045em; line-height: 1; }
+  #end span { display: block; margin-top: 20px; font-size: 30px; font-weight: 500; color: rgba(255, 255, 255, .92); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs id="defs"></defs>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="4"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M8 3h8l3 8H5Z"/><path d="M12 11v7M8 21h8"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16Z"/></symbol>
+</svg>
+
+<div id="sky"></div>
+<div id="stars"></div>
+<img class="abs cl" id="cl1" src="../img/cloud/c1.webp" style="width:420px" alt="">
+<img class="abs cl" id="cl2" src="../img/cloud/c3.webp" style="width:520px" alt="">
+<img class="abs cl" id="cl3" src="../img/cloud/c2.webp" style="width:360px" alt="">
+<div id="feedwrap"><div class="abs" id="feed"></div></div>
+
+<div class="abs" id="open">Another late night</div>
+<div class="abs hl" id="h1">Three questions, one plan</div>
+<div class="abs hl" id="h2">One small step at a time</div>
+<div class="abs hl" id="h3">Every night becomes a moon</div>
+
+<img class="abs" id="icon" src="../img/brand/icon-512.png" alt="">
+
+<div class="glass" id="clock"><span id="ck-a"></span><span id="ck-b"></span></div>
+
+<div class="glass" id="lens">
+  <div id="app">
+    <!-- question -->
+    <section class="screen" id="sq" data-pick="1">
+      <div class="sky sky-short"></div>
+      <div class="status light"><b>9:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+      <div class="topbar"><span class="round glassy"><svg><use href="#i-back"/></svg></span><div class="dots"><i class="on"></i><i class="on"></i><i></i><i></i></div><span class="round ghost"></span></div>
+      <div class="q-head"><small>Question 2 of 3</small><h2>When do you usually fall asleep?</h2></div>
+      <div class="options">
+        <div class="option"><img src="../img/moon/mint.webp" alt=""><span><b>Before 11 pm</b><small>Early, most nights</small></span><i class="tick"><svg><use href="#i-check"/></svg></i></div>
+        <div class="option"><img src="../img/moon/blue.webp" alt=""><span><b>11 pm to 1 am</b><small>Somewhere around midnight</small></span><i class="tick"><svg><use href="#i-check"/></svg></i></div>
+        <div class="option"><img src="../img/moon/violet.webp" alt=""><span><b>After 1 am</b><small>Late, and it varies</small></span><i class="tick"><svg><use href="#i-check"/></svg></i></div>
+      </div>
+      <div class="bottom"><div class="btn primary" id="cont">Continue</div></div>
+    </section>
+    <!-- tonight -->
+    <section class="screen" id="stn">
+      <div class="sky sky-head"><img class="cloud c-d" src="../img/cloud/c2.webp" alt=""></div>
+      <div class="status light"><b>9:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+      <div class="head"><span class="brand">Drift</span><span class="round glassy"><svg><use href="#i-bell"/></svg></span></div>
+      <div class="week glass-card">
+        <div class="day"><small>Mon</small><img src="../img/moon/mint.webp" alt=""><em>8</em></div>
+        <div class="day"><small>Tue</small><img src="../img/moon/blue.webp" alt=""><em>9</em></div>
+        <div class="day"><small>Wed</small><img src="../img/moon/peach.webp" alt=""><em>10</em></div>
+        <div class="day"><small>Thu</small><img src="../img/moon/violet.webp" alt=""><em>11</em></div>
+        <div class="day today"><small>Fri</small><span class="empty"></span><em>12</em></div>
+        <div class="day"><small>Sat</small><span class="empty"></span><em>13</em></div>
+        <div class="day"><small>Sun</small><span class="empty"></span><em>14</em></div>
+      </div>
+      <div class="greet"><h3>Good evening, Mia</h3><small>Friday, December 12</small></div>
+      <div class="orb-wrap"><img class="orb" id="torb" src="../img/moon/lilac.webp" alt=""><div class="orb-text"><b id="count">1 h 00 min</b></div></div>
+      <div class="steps">
+        <div class="step done" style="--strike:100%"><span class="ic"><svg><use href="#i-lamp"/></svg></span><b>Dim the lights</b><time>9:45</time></div>
+        <div class="step now" id="st2"><span class="ic"><svg><use href="#i-phone"/></svg></span><b>Phone to the hallway</b><time>10:15</time></div>
+        <div class="step" id="st3"><span class="ic"><svg><use href="#i-pen"/></svg></span><b>Two-minute worry list</b><time>10:30</time></div>
+      </div>
+      <nav class="tabbar"><span class="tab on"><svg><use href="#i-moon"/></svg>Tonight</span><span class="tab"><svg><use href="#i-cal"/></svg>Nights</span><span class="tab"><svg><use href="#i-wave"/></svg>Sounds</span><span class="tab"><svg><use href="#i-user"/></svg>You</span></nav>
+    </section>
+    <!-- nights -->
+    <section class="screen" id="sn">
+      <div class="sky sky-short"></div>
+      <div class="status light"><b>9:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+      <div class="head"><span class="brand">Nights</span><span class="round glassy"><svg><use href="#i-cal"/></svg></span></div>
+      <div class="month glass-card">
+        <div class="month-top"><b>December</b><small id="ncount">11 nights</small></div>
+        <div class="dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+        <div class="grid" id="ngrid"></div>
+      </div>
+      <div class="summary"><div class="sum-card"><small>On plan</small><b><em id="onplan" style="font-style:normal">0</em> <span>of 12</span></b></div><div class="sum-card"><small>Avg. lights out</small><b>10:52</b></div></div>
+      <div class="legend"><span class="pill" style="--c:#5CC8A8"><i></i>Rested</span><span class="pill" style="--c:#5B9BEA"><i></i>On plan</span><span class="pill" style="--c:#F2A27E"><i></i>Late</span><span class="pill" style="--c:#8E6FE0"><i></i>Restless</span></div>
+      <nav class="tabbar"><span class="tab"><svg><use href="#i-moon"/></svg>Tonight</span><span class="tab on"><svg><use href="#i-cal"/></svg>Nights</span><span class="tab"><svg><use href="#i-wave"/></svg>Sounds</span><span class="tab"><svg><use href="#i-user"/></svg>You</span></nav>
+    </section>
+  </div>
+</div>
+
+<div id="end"><b>Drift</b><span>Sleep a little better, every night</span></div>
+
+<script src="lens.js"></script>
+<script>
+window.DURATION = 21;
+const B = {
+  lensIn: [0.9, 2.3], feedStop: 2.6, evening: [3.2, 4.4], feedOut: [3.4, 4.4], toPhone: [3.6, 4.6], appIn: [4.3, 4.9],
+  pick: 6.0, press: 7.4, toTonight: [7.9, 8.6], strike: [9.8, 10.4], dusk: [9.0, 12.4],
+  toNights: [12.6, 13.3], morning: [12.6, 13.6], fill: [13.4, 15.0],
+  toIcon: [16.6, 17.8], end: [17.6, 18.6],
+};
+const PHONE = { x: 1300, y: 540, w: 420, h: 874, r: 68 };
+const ICON = { x: 960, y: 480, w: 200, h: 200, r: 46 };
+function lensAt(t) {
+  let s = { x: mix(-420, 960, seg(t, ...B.lensIn)), y: 640, w: 640, h: 152, r: 76 };
+  if (t >= B.toPhone[0]) s = lerpShape(s, PHONE, seg(t, ...B.toPhone));
+  if (t >= B.toIcon[0]) s = lerpShape(PHONE, ICON, seg(t, ...B.toIcon));
+  return s;
+}
+
+const POSTS = [['peach', 'One more video', 'Autoplay in 3'], ['blue', 'You might also like', '12 new clips'], ['violet', 'Still watching?', 'Next episode'],
+  ['mint', 'Trending tonight', '2.4k watching'], ['peach', 'One more video', 'Autoplay in 3'], ['blue', 'Up next', 'Starts in 5'],
+  ['violet', 'New for you', 'Just posted'], ['mint', 'Keep scrolling', '18 more']];
+$('feed').innerHTML = [...POSTS, ...POSTS].map(([m, b, s]) => `<div class="post"><img src="../img/moon/${m}.webp" alt=""><span><b>${b}</b><small>${s}</small></span></div>`).join('');
+const LOOP = POSTS.length * 152;
+const feedOffset = t => { const v = 420, st = B.feedStop, dec = 1.2; if (t < st) return v * t; const d = Math.min(t - st, dec); return v * st + v * (d - d * d / (2 * dec)); };
+
+const NIGHTS = ['mint','blue','blue','peach','mint','violet','blue','mint','blue','peach','violet'];
+$('ngrid').innerHTML = '<span class="cell"></span>' + Array.from({ length: 31 }, (_, i) => i < 12
+  ? `<span class="cell"><img src="../img/moon/${i === 11 ? 'lilac' : NIGHTS[i]}.webp" alt=""><em>${i + 1}</em></span>`
+  : `<span class="cell"><i></i><em>${i + 1}</em></span>`).join('');
+const nightImgs = [...$('ngrid').querySelectorAll('img')];
+
+const clock = t => t < 3.8 ? '11:52 pm' : t < B.press ? '9:30 pm' : t < B.toNights[0] ? (t < B.strike[0] ? '10:15 pm' : '10:30 pm') : '7:00 am';
+let lastClock = null, clockSince = 0;
+
+window.seek = function (t) {
+  let L = mix(.12, 1, seg(t, ...B.evening));
+  L = mix(L, .2, seg(t, ...B.dusk));
+  L = mix(L, .92, seg(t, ...B.morning));
+  const dawn = seg(t, ...B.morning);
+  $('sky').style.background = `linear-gradient(180deg, ${mixc('#0E1334', '#4C8FE8', L)} 0%, ${mixc('#232A66', '#86B2F0', L)} 55%, ${mixc(mixc('#3B3F8A', '#E3ECFB', L), '#F7E4EC', dawn * .7)} 100%)`;
+  $('stars').style.opacity = clamp(1 - L * 1.6) * .9;
+  const co = mix(.25, .95, L);
+  place($('cl1'), -120 + t * 14, 170, 1, co); place($('cl2'), 1480 - t * 10, 760, 1, co * .9); place($('cl3'), 420 + t * 8, 860, 1, co * .8);
+
+  const gone = seg(t, ...B.feedOut);
+  place($('feed'), mix(0, -1500, gone), -(feedOffset(t) % LOOP) + 40, 1, 1 - gone);
+
+  const fadeWin = (a, b) => clamp((t - a) / .5) * clamp((b - t) / .5);
+  const ok = io(fadeWin(.3, 3.6)); place($('open'), 0, 150 + (1 - ok) * 24, 1, ok);
+  [['h1', 4.6, B.toTonight[1]], ['h2', B.toTonight[1] + .1, B.toNights[1]], ['h3', B.toNights[1] + .1, B.toIcon[0]]].forEach(([id, a, b]) => {
+    const k = io(fadeWin(a, b)); place($(id), 0, 400 + (1 - k) * 24, 1, k);
+  });
+
+  // glass
+  const lens = $('lens'), f = setLens(lens, lensAt(t));
+  lens.style.setProperty('--tint', (.16 + .1 * seg(t, ...B.toPhone)).toFixed(3));
+  const appk = io((t - B.appIn[0]) / (B.appIn[1] - B.appIn[0])) * (1 - seg(t, B.toIcon[0], B.toIcon[0] + .4));
+  $('app').style.opacity = appk;
+  $('app').style.transform = `scale(${f.w / 420})`;
+
+  // screens push left inside the glass
+  const p1 = seg(t, ...B.toTonight), p2 = seg(t, ...B.toNights);
+  $('sq').style.transform = `translateX(${-390 * p1}px)`;
+  $('stn').style.transform = `translateX(${390 * (1 - p1) - 390 * p2}px)`;
+  $('sn').style.transform = `translateX(${390 * (1 - p2)}px)`;
+
+  // question: pick, then press
+  const k = out((t - B.pick) / .35), opt = $('sq').querySelectorAll('.option')[1], tick = opt.querySelector('.tick');
+  opt.style.boxShadow = `inset 0 0 0 ${mix(1.5, 2, k)}px rgba(156,136,247,${k}), 0 12px 32px rgba(123,97,242,${mix(.14, .24, k)})`;
+  opt.querySelector('img').style.transform = `rotate(${-8 * k}deg)`;
+  tick.style.background = `rgba(123,97,242,${k})`; tick.style.boxShadow = `inset 0 0 0 1.5px rgba(220,221,234,${1 - k})`;
+  tick.querySelector('svg').style.transform = `scale(${k})`;
+  const pd = t - B.press; $('cont').style.transform = `scale(${1 - .03 * (pd < 0 || pd > .28 ? 0 : Math.sin(Math.PI * pd / .28))})`;
+
+  // tonight: phone to the hallway gets done
+  const sk = seg(t, ...B.strike), st2 = $('st2'), st3 = $('st3');
+  st2.style.setProperty('--strike', `${sk * 100}%`);
+  st2.querySelector('b').style.color = mixc('#1B2350', '#9AA0BA', sk);
+  st2.querySelector('.ic').style.background = mixc('#EFEBFF', '#E7F6F1', sk);
+  st2.querySelector('.ic').style.color = mixc('#7B61F2', '#45B39D', sk);
+  st2.style.boxShadow = `inset 0 0 0 1.5px rgba(156,136,247,${1 - sk}), 0 2px 8px rgba(27,35,80,.04)`;
+  st3.style.boxShadow = `inset 0 0 0 1.5px rgba(156,136,247,${sk}), 0 ${2 + 10 * sk}px ${8 + 24 * sk}px rgba(123,97,242,${.04 + .1 * sk})`;
+  $('count').textContent = t < B.strike[0] + .2 ? '30 min' : t < 11.4 ? '15 min' : '5 min';
+  $('torb').style.transform = `translateY(${Math.sin(t * 1.6) * 6}px)`;
+
+  // nights: last night's moon lands on the 12th
+  nightImgs.forEach((img, j) => {
+    const kk = j < 11 ? 1 : out((t - B.fill[0] - .3) / .5);
+    img.style.opacity = kk; img.style.transform = `scale(${mix(.3, 1, kk)})`;
+  });
+  $('onplan').textContent = t > B.fill[0] + .6 ? 9 : 8;
+  $('ncount').textContent = t > B.fill[0] + .6 ? '12 nights' : '11 nights';
+
+  // end: the glass becomes the app icon
+  const ik = seg(t, B.toIcon[1] - .4, B.toIcon[1] + .2);
+  place($('icon'), ICON.x - 100, ICON.y - 100, 1, ik);
+  lens.style.opacity = 1 - seg(t, B.toIcon[1], B.toIcon[1] + .5);
+  const ek = seg(t, ...B.end); $('end').style.opacity = ek; $('end').style.transform = `translateY(${(1 - ek) * 16}px)`;
+
+  // clock
+  const ck = clock(t); if (ck !== lastClock) { if (lastClock !== null) clockSince = t; $('ck-b').textContent = lastClock || ''; $('ck-a').textContent = ck; lastClock = ck; }
+  const ckk = out((t - clockSince) / .4);
+  $('ck-a').style.opacity = ckk; $('ck-a').style.transform = `translateY(${(1 - ckk) * 40}px)`;
+  $('ck-b').style.opacity = 1 - ckk; $('ck-b').style.transform = `translateY(${-ckk * 40}px)`;
+  $('clock').style.opacity = out((t - .2) / .5) * (1 - seg(t, ...B.toIcon));
+};
+
+setLens($('clock'), { x: 960, y: 108, w: 240, h: 72, r: 36 });
+filmReady(t => [lensAt(t)]);
+</script>
+</body>
+</html>

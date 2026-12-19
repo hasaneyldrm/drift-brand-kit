@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3C7EE2">
+<title>Drift: sleep a little better</title>
+<link rel="icon" href="img/brand/icon-96.png">
+<link rel="apple-touch-icon" href="img/brand/icon-192.png">
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<!-- The sky moves from day to night as you scroll -->
+<div class="sky" aria-hidden="true">
+  <div class="sky-fill"></div>
+  <div class="sun"></div>
+  <div class="stars"></div>
+  <div class="moon"></div>
+</div>
+
+<header class="top">
+  <nav class="nav glass" data-glass="16">
+    <a class="logo" href="#top" aria-label="Drift home">
+      <img src="img/brand/icon.webp" alt="" width="40" height="40">
+      <span>Drift</span>
+    </a>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#evening">Your evening</a>
+      <a href="kit.html">Brand kit</a>
+    </div>
+    <a class="btn btn-sm" href="#start">Get Drift</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- The thread that runs down the page -->
+  <svg class="thread" aria-hidden="true"><path id="thread-path"/><circle id="thread-dot" r="6"/></svg>
+
+  <!-- 1. Day -->
+  <section class="hero">
+    <img class="cl cl-far" src="img/cloud/c2.webp" alt="" data-speed="-.12" style="--x:62%; --y:14%; --w:220px">
+    <img class="cl" src="img/cloud/c3.webp" alt="" data-speed="-.22" style="--x:86%; --y:32%; --w:300px">
+    <div class="hero-copy">
+      <h1 data-split>Sleep a little better, every night</h1>
+      <p class="lead rise" style="--d:.45s">Answer three questions. Drift builds a bedtime plan around your evenings and walks you through it, one quiet step at a time.</p>
+      <div class="actions rise" style="--d:.58s">
+        <a class="btn" href="#start">Get Drift</a>
+        <a class="btn btn-glass glass" data-glass="10" href="#how">How it works</a>
+      </div>
+    </div>
+    <div class="hero-stage rise" style="--d:.15s">
+      <div class="mia" id="mia">
+        <img src="img/char/base.webp" data-mood="calm" alt="Mia, the Drift character, resting on a cloud">
+        <img src="img/char/blink.webp" data-mood="blink" alt="">
+        <img src="img/char/think.webp" data-mood="think" alt="">
+        <img src="img/char/happy.webp" data-mood="happy" alt="">
+      </div>
+      <div class="chip glass glass-light" data-glass="12" id="chip">
+        <span class="chip-icon"><svg viewBox="0 0 24 24"><path id="chip-path" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></span>
+        <span class="chip-text"><small class="roll" id="chip-when">Tonight</small><b class="roll" id="chip-what">Wind down at 10:45 pm</b></span>
+        <span class="ring"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle class="ring-fill" id="ring" cx="12" cy="12" r="9"/></svg></span>
+      </div>
+    </div>
+    <img class="bank" src="img/cloud/c6.webp" alt="">
+  </section>
+
+  <!-- 2. Afternoon: three questions -->
+  <section class="block" id="how">
+    <img class="cl" src="img/cloud/c1.webp" alt="" data-speed="-.18" style="--x:4%; --y:6%; --w:240px">
+    <img class="cl cl-far" src="img/cloud/c2.webp" alt="" data-speed="-.1" style="--x:78%; --y:58%; --w:200px">
+    <div class="block-copy reveal">
+      <span class="step">01</span>
+      <h2>Three questions, one plan</h2>
+      <p>When you fall asleep, how mornings feel, what keeps you up. That is all Drift needs to start.</p>
+    </div>
+    <div class="phone-row">
+      <figure class="device reveal"><img src="img/screens/question.png" alt="Drift asks when you usually fall asleep" loading="lazy"></figure>
+      <figure class="device device-lift reveal" style="--d:.12s"><img src="img/screens/analyzing.png" alt="Drift analyzing the answers while Mia thinks" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <!-- 3. Dusk: the plan -->
+  <section class="block" id="evening">
+    <img class="cl" src="img/cloud/c5.webp" alt="" data-speed="-.2" style="--x:70%; --y:0%; --w:340px">
+    <div class="block-copy reveal">
+      <span class="step">02</span>
+      <h2>Your evening, gently</h2>
+      <p>A short plan that fits the night you actually have. Drift nudges you at each step, then gets out of the way.</p>
+    <ol class="plan">
+      <li class="plan-item glass glass-light reveal" data-glass="14"><time>9:45 pm</time><b>Dim the lights</b><span>Warm lamps only from here on</span></li>
+      <li class="plan-item glass glass-light reveal" data-glass="14" style="--d:.08s"><time>10:15 pm</time><b>Phone sleeps in the hallway</b><span>Your alarm still rings, Drift checks</span></li>
+      <li class="plan-item glass glass-light reveal" data-glass="14" style="--d:.16s"><time>10:30 pm</time><b>Two-minute worry list</b><span>Write it down, leave it for tomorrow</span></li>
+      <li class="plan-item glass glass-light reveal" data-glass="14" style="--d:.24s"><time>10:45 pm</time><b>Lights out</b><span>Soft rain for the first 30 minutes</span></li>
+    </ol>
+    </div>
+    <div class="evening-row">
+    <figure class="device device-solo reveal"><img src="img/screens/tonight.png" alt="Tonight screen with a week of glass moons and the evening plan" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <!-- 4. Night -->
+  <section class="night" id="start">
+    <img class="cl cl-night" src="img/cloud/c4.webp" alt="" data-speed="-.14" style="--x:-30%; --y:42%; --w:300px">
+    <div class="block-copy center reveal">
+      <span class="step">03</span>
+      <h2>Good night, Mia</h2>
+      <p>Your plan is ready in under a minute. The first night starts tonight.</p>
+      <div class="actions center">
+        <a class="btn" href="#top">Get Drift</a>
+      </div>
+    </div>
+    <div class="mia mia-sleep reveal">
+      <img class="on" src="img/char/blink.webp" alt="Mia asleep on her cloud">
+    </div>
+    <img class="bank bank-night" src="img/cloud/c6.webp" alt="">
+    <footer class="foot">
+      <a class="logo" href="#top"><img src="img/brand/icon.webp" alt="" width="32" height="32"><span>Drift</span></a>
+      <span>A brand kit made for practice. Drift is not a real app.</span>
+      <a href="kit.html">Brand kit</a>
+    </footer>
+  </section>
+</main>
+
+<!-- Floating glass bar on phones -->
+<div class="dock glass glass-light" data-glass="14">
+  <img src="img/brand/icon.webp" alt="" width="40" height="40">
+  <span><b>Drift</b><small>Bedtime plans that fit you</small></span>
+  <a class="btn btn-sm" href="#start">Get</a>
+</div>
+
+<svg class="glass-defs" width="0" height="0" aria-hidden="true"><defs id="glass-defs"></defs></svg>
+<script src="glass.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

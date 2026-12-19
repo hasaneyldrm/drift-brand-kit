@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drift boards</title>
+<link rel="stylesheet" href="../landing.css">
+<style>
+  @font-face { font-family: Figtree; src: url(../fonts/figtree.woff2) format("woff2"); font-weight: 300 900; }
+  body { background: #ddd; padding: 40px; display: grid; gap: 40px; justify-content: center; }
+  .bd { position: relative; width: 1600px; height: 900px; overflow: hidden; border-radius: 0; background: var(--paper); color: var(--ink); }
+  .night { background: linear-gradient(180deg, #14163E 0%, #22266A 70%, #2E3180 100%); color: #fff; }
+  .stars { position: absolute; inset: 0; opacity: .5;
+    background: radial-gradient(1.5px 1.5px at 8% 18%, #fff, transparent), radial-gradient(1px 1px at 22% 64%, #fff, transparent),
+      radial-gradient(2px 2px at 30% 26%, #fff, transparent), radial-gradient(1px 1px at 64% 12%, #fff, transparent),
+      radial-gradient(1px 1px at 74% 72%, #fff, transparent), radial-gradient(2px 2px at 86% 32%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 94% 84%, #fff, transparent), radial-gradient(1px 1px at 50% 90%, #fff, transparent),
+      radial-gradient(1px 1px at 12% 86%, #fff, transparent), radial-gradient(1.5px 1.5px at 40% 8%, #fff, transparent); }
+  .head { position: absolute; left: 96px; top: 80px; }
+  .head small { display: block; font-size: 22px; font-weight: 600; color: var(--lilac); }
+  .night .head small { color: rgba(255, 255, 255, .6); }
+  .head h2 { margin-top: 8px; font-size: 64px; font-weight: 700; letter-spacing: -.04em; line-height: 1.04; }
+  .foot { position: absolute; left: 96px; bottom: 64px; display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 700; letter-spacing: -.03em; }
+  .foot img { width: 32px; height: 32px; }
+  .lk { display: inline-flex; align-items: center; gap: .24em; font-weight: 700; letter-spacing: -.04em; line-height: 1; }
+  .lk img { box-shadow: none; border-radius: 0; width: 1.36em; height: 1.36em; filter: drop-shadow(0 .12em .2em rgba(10, 12, 50, .35)); }
+  .center { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; text-align: center; }
+
+  /* 1 cover */
+  .cover .lk { font-size: 168px; }
+  .cover p { margin-top: 40px; font-size: 40px; font-weight: 500; color: rgba(255, 255, 255, .72); }
+  .cover small { display: block; margin-bottom: 48px; font-size: 24px; font-weight: 600; color: rgba(255, 255, 255, .55); }
+
+  /* 2 logo */
+  .grid { position: absolute; left: 96px; right: 96px; top: 264px; bottom: 136px; display: grid; gap: 24px; padding: 0; overflow: visible; }
+  .g-logo { grid-template-columns: 1.6fr 1fr 1fr; }
+  .tl { position: relative; border-radius: 32px; background: #fff; box-shadow: var(--card); overflow: hidden; display: grid; place-items: center; }
+  .tl.dark { background: linear-gradient(180deg, #14163E, #2A2D72); color: #fff; }
+  .tl .lk { font-size: 72px; }
+  .tl.pp .lk { color: var(--ink); }
+  .tl.pp .lk img { filter: none; }
+  .cap { position: absolute; left: 28px; bottom: 24px; font-size: 20px; font-weight: 600; color: var(--ink-2); }
+  .tl.dark .cap { color: rgba(255, 255, 255, .6); }
+  .icon { width: 200px; height: 200px; border-radius: 46px; display: grid; place-items: center; background: linear-gradient(180deg, #14163E, #2E3180); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 16px 32px rgba(20, 22, 62, .3); }
+  .icon img { width: 140px; height: 140px; }
+
+  /* 3 moons */
+  .moons { position: absolute; left: 96px; right: 96px; top: 256px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 0; overflow: visible; }
+  .mc { height: 456px; border-radius: 32px; background: #fff; box-shadow: var(--card); display: grid; justify-items: center; align-content: center; gap: 8px; }
+  .mc img { width: 200px; height: 200px; margin-bottom: 24px; filter: drop-shadow(0 16px 22px rgba(27, 35, 80, .16)); }
+  .mc b { font-size: 36px; font-weight: 650; letter-spacing: -.02em; }
+  .mc code { font: 500 20px ui-monospace, Menlo, monospace; color: var(--ink-2); }
+  .chips { position: absolute; right: 96px; top: 96px; display: flex; gap: 12px; }
+  .chip { width: 72px; height: 72px; border-radius: 20px; box-shadow: inset 0 0 0 1px rgba(27, 35, 80, .12); }
+
+  /* 4 type */
+  .type { position: absolute; left: 96px; right: 96px; top: 264px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 0; overflow: visible; }
+  .fig { border-radius: 32px; background: #fff; box-shadow: var(--card); padding: 40px 48px; }
+  .fig .n { display: flex; align-items: baseline; gap: 16px; }
+  .fig .n b { font-size: 200px; font-weight: 700; letter-spacing: -.05em; line-height: .9; font-variant-numeric: tabular-nums; }
+  .fig .n span { font-size: 40px; font-weight: 500; color: var(--ink-2); }
+  .fig small { display: block; margin-top: 16px; font-size: 22px; color: var(--ink-2); }
+  .fig.good b { color: var(--lilac); }
+  .line { position: absolute; left: 96px; right: 96px; bottom: 136px; font-size: 104px; font-weight: 700; letter-spacing: -.045em; line-height: 1; }
+
+  /* 5 screens */
+  .phones { position: absolute; left: 0; right: 0; top: 216px; display: flex; justify-content: center; gap: 56px; }
+  .phones .device { --w: 296px; }
+  .bd.screens .head { left: 0; right: 0; text-align: center; top: 72px; }
+</style>
+</head>
+<body>
+<section class="bd night cover" id="b1"><div class="stars"></div><div class="center"><small>Brand kit</small><span class="lk"><img src="../img/moon/lilac.webp" alt="">Drift</span><p>A gentle sleep coach</p></div></section>
+
+<section class="bd logo" id="b2">
+  <div class="head"><small>Logo</small><h2>One glass moon and a word</h2></div>
+  <div class="grid g-logo">
+    <div class="tl dark"><span class="lk"><img src="../img/moon/lilac.webp" alt="">Drift</span><span class="cap">On night</span></div>
+    <div class="tl"><span class="icon"><img src="../img/moon/lilac.webp" alt=""></span><span class="cap">App icon</span></div>
+    <div class="tl pp"><span class="lk" style="font-size:56px"><img src="../img/moon/lilac.webp" alt="">Drift</span><span class="cap">On paper</span></div>
+  </div>
+  <div class="foot"><img src="../img/moon/lilac.webp" alt="">Drift</div>
+</section>
+
+<section class="bd" id="b3">
+  <div class="head"><small>Color</small><h2>Every night gets a color</h2></div>
+  <div class="chips"><i class="chip" style="background:#F6F6FA"></i><i class="chip" style="background:#1B2350"></i><i class="chip" style="background:#7B61F2"></i><i class="chip" style="background:linear-gradient(180deg,#14163E,#2E3180)"></i></div>
+  <div class="moons">
+    <div class="mc"><img src="../img/moon/mint.webp" alt=""><b>Rested</b><code>#5CC8A8</code></div>
+    <div class="mc"><img src="../img/moon/blue.webp" alt=""><b>On plan</b><code>#5B9BEA</code></div>
+    <div class="mc"><img src="../img/moon/peach.webp" alt=""><b>Late</b><code>#F2A27E</code></div>
+    <div class="mc"><img src="../img/moon/violet.webp" alt=""><b>Restless</b><code>#8E6FE0</code></div>
+  </div>
+  <div class="foot"><img src="../img/moon/lilac.webp" alt="">Drift</div>
+</section>
+
+<section class="bd" id="b4">
+  <div class="head"><small>Type and voice</small><h2>Figtree, numbers that count</h2></div>
+  <div class="type">
+    <div class="fig"><div class="n"><b>847</b><span>sheep</span></div><small>Before</small></div>
+    <div class="fig good"><div class="n"><b>8</b><span>of 11 nights</span></div><small>After</small></div>
+  </div>
+  <div class="line">Fewer sheep. More sleep.</div>
+</section>
+
+<section class="bd screens" id="b5">
+  <div class="head"><small>Product</small><h2>Three questions, one plan, every night</h2></div>
+  <div class="phones">
+    <figure class="device"><img src="../img/screens/question.png" alt=""></figure>
+    <figure class="device"><img src="../img/screens/tonight.png" alt=""></figure>
+    <figure class="device"><img src="../img/screens/nights.png" alt=""></figure>
+  </div>
+</section>
+</body>
+</html>

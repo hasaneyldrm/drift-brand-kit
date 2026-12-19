@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drift film</title>
+<link rel="stylesheet" href="../app/screens.css">
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; }
+  body { background: #EEF0F7; }
+  #bg { position: absolute; inset: 0; }
+  /* a still film grain over the sky, so the night gradient never bands */
+  #grain { position: absolute; inset: 0; opacity: .05; mix-blend-mode: overlay; background-size: 512px 512px; pointer-events: none; }
+  #stars { position: absolute; inset: 0; opacity: 0;
+    background:
+      radial-gradient(1.5px 1.5px at 8% 14%, #fff, transparent), radial-gradient(1px 1px at 18% 62%, #fff, transparent),
+      radial-gradient(2px 2px at 27% 22%, #fff, transparent), radial-gradient(1px 1px at 36% 84%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 62% 10%, #fff, transparent), radial-gradient(1px 1px at 71% 70%, #fff, transparent),
+      radial-gradient(2px 2px at 83% 30%, #fff, transparent), radial-gradient(1px 1px at 92% 78%, #fff, transparent),
+      radial-gradient(1px 1px at 48% 92%, #fff, transparent), radial-gradient(1.5px 1.5px at 56% 40%, #fff, transparent),
+      radial-gradient(1px 1px at 4% 88%, #fff, transparent), radial-gradient(1.5px 1.5px at 96% 6%, #fff, transparent); }
+  .stage { position: absolute; left: 50%; top: 616px; width: 0; height: 0; }
+  .slot { position: absolute; left: -195px; top: -422px; width: 390px; height: 844px; transform-origin: 50% 50%; will-change: transform, opacity; }
+  .slot .screen { border-radius: 56px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .7), 0 40px 80px rgba(20, 24, 60, .18), 0 8px 20px rgba(20, 24, 60, .08); }
+  .board { display: block; padding: 0; }
+
+  /* new screens */
+  .orb-hero { position: absolute; z-index: 2; left: 75px; top: 150px; width: 240px; height: 240px; filter: drop-shadow(0 28px 36px rgba(60, 50, 160, .28)); }
+  .wheel { position: relative; margin: 28px 20px 0; height: 300px; border-radius: 28px; background: #fff; overflow: hidden; box-shadow: var(--glow); }
+  .wheel .band { position: absolute; left: 12px; right: 12px; top: 122px; height: 56px; border-radius: 18px; background: var(--lilac-soft); }
+  .wheel .list { position: absolute; left: 0; right: 0; top: 122px; }
+  .wheel .row { height: 56px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 26px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .wheel .row small { font-size: 17px; font-weight: 500; color: var(--ink-2); }
+  .wheel::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0) 34%, rgba(255,255,255,0) 66%, #fff 100%); }
+  .note { margin: 20px 28px 0; font-size: 15px; line-height: 1.45; color: var(--ink-2); text-align: center; }
+  .note b { color: var(--ink); font-weight: 600; }
+  .fill-orb { position: relative; z-index: 3; width: 232px; height: 232px; margin: 32px auto 0; }
+  .fill-orb img { position: absolute; left: 24px; top: 24px; width: 184px; height: 184px; filter: drop-shadow(0 20px 28px rgba(60, 50, 160, .26)); }
+  .pring { position: absolute; inset: 0; width: 232px; height: 232px; transform: rotate(-90deg); fill: none; stroke-width: 6; stroke-linecap: round; }
+  .pring circle { stroke: rgba(255, 255, 255, .35); }
+  .pring .f { stroke: #fff; stroke-dasharray: 703.7; stroke-dashoffset: 703.7; }
+  .fill-orb em { position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); padding: 6px 14px; border-radius: 16px; font-style: normal; font-size: 15px; font-weight: 650; color: var(--ink);
+    background: rgba(255, 255, 255, .92); box-shadow: inset 0 0 0 1.5px #DDD5FD, var(--glow); font-variant-numeric: tabular-nums; }
+  .plan-list { position: relative; z-index: 3; display: grid; gap: 8px; margin: 36px 20px 0; }
+  .plan-row { display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 16px 0 8px; border-radius: 20px; background: #fff; box-shadow: 0 2px 8px rgba(27, 35, 80, .05); }
+  .plan-row .ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--lilac-soft); color: var(--lilac); }
+  .plan-row b { font-size: 15px; font-weight: 600; }
+  .plan-row time { margin-left: auto; font-size: 15px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .step { position: relative; }
+  .step b { flex: none; position: relative; }
+  .step time { margin-left: auto; }
+  .step.done b { text-decoration: none; }
+  .step b::after { content: ""; position: absolute; left: 0; top: 52%; height: 1.5px; width: var(--strike, 0%); background: rgba(154, 160, 186, .8); }
+  .cell img { transform-origin: 50% 50%; }
+  .tick svg { transform: scale(0); }
+  .option .tick { color: #fff; }
+
+  /* brand layers */
+  .abs { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
+  .glass { position: absolute; overflow: hidden; opacity: 0;
+    -webkit-backdrop-filter: var(--refract) blur(1.5px) saturate(160%); backdrop-filter: var(--refract) blur(1.5px) saturate(160%);
+    background: rgba(255, 255, 255, var(--tint, .1));
+    box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .95), inset 0 -1px 0 rgba(255, 255, 255, .35), inset 0 0 0 1px rgba(255, 255, 255, .45),
+      inset 0 0 40px rgba(255, 255, 255, .18), 0 24px 60px rgba(20, 30, 80, .16); }
+  .glass.onlight { box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .95), inset 0 0 0 1px rgba(27, 35, 80, .10), inset 0 -8px 24px rgba(27, 35, 80, .06),
+      inset 0 8px 24px rgba(255, 255, 255, .5), 0 20px 48px rgba(27, 35, 80, .14), 0 2px 6px rgba(27, 35, 80, .06); }
+  #tag { left: 840px; top: 72px; width: 240px; height: 72px; border-radius: 36px; display: grid; place-items: center; font-family: Figtree; font-size: 28px; font-weight: 650; color: #fff; }
+  #tag span { position: absolute; }
+  #moon { width: 300px; height: 300px; }
+  #cap { position: absolute; left: 0; top: 112px; width: 1920px; height: 80px; font-family: Figtree; color: #fff; text-align: center; }
+  .tw { display: inline-block; }
+  #cap span { position: absolute; left: 0; right: 0; font-size: 72px; font-weight: 700; letter-spacing: -.04em; line-height: 1; text-shadow: 0 2px 24px rgba(20, 30, 90, .3); }
+  #clock { left: 870px; top: 28px; width: 180px; height: 56px; border-radius: 28px; display: grid; place-items: center; font-family: Figtree; font-size: 24px; font-weight: 650; color: #fff; font-variant-numeric: tabular-nums; }
+  #clock span { position: absolute; }
+  #word { font-family: Figtree; font-size: 200px; font-weight: 700; letter-spacing: -.05em; color: #fff; line-height: 1; }
+  #line { width: 1920px; text-align: center; font-family: Figtree; font-size: 36px; font-weight: 500; color: rgba(255, 255, 255, .85); }
+  #bands { position: absolute; inset: 0; display: flex; pointer-events: none; }
+  .cband { flex: 1; position: relative; transform: translateY(1080px); }
+  .cband div { position: absolute; left: 48px; bottom: 72px; font-family: Figtree; }
+  .cband b { display: block; font-size: 40px; font-weight: 650; letter-spacing: -.02em; }
+  .cband small { display: block; margin-top: 8px; font-size: 24px; font-weight: 500; opacity: .7; }
+  .nm { width: 240px; height: 240px; opacity: 0; }
+  .nl { width: 320px; text-align: center; font-family: Figtree; font-size: 34px; font-weight: 650; color: #fff; letter-spacing: -.02em; opacity: 0; }
+  .nl small { display: block; margin-top: 6px; font-size: 22px; font-weight: 500; color: rgba(255, 255, 255, .7); }
+  #type { width: 1920px; text-align: center; font-family: Figtree; font-size: 216px; font-weight: 700; letter-spacing: -.055em; line-height: .96; color: var(--ink); opacity: 0; }
+  #scale { width: 1920px; display: flex; justify-content: center; align-items: baseline; gap: 64px; color: var(--ink); font-family: Figtree; opacity: 0; }
+  #scale span { font-weight: 650; letter-spacing: -.03em; }
+  #scale small { display: block; font-size: 24px; font-weight: 500; color: var(--ink-2); margin-top: 8px; }
+
+  /* the count: one big number, the clock above it, "sheep" under it */
+  #count-sc { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 960px 470px; font-family: Figtree; color: #fff; text-align: center; font-variant-numeric: tabular-nums; }
+  #odo { position: absolute; left: 0; top: 196px; width: 1920px; height: 540px; }
+  #odo span { position: absolute; left: 0; right: 0; top: 0; height: 540px; line-height: 540px; font-size: 520px; font-weight: 700; letter-spacing: -.05em; }
+  #sheepw { position: absolute; left: 0; width: 1920px; top: 752px; font-size: 64px; font-weight: 500; letter-spacing: -.01em; color: rgba(255,255,255,.66); }
+  #clk { position: absolute; left: 0; width: 1920px; top: 120px; height: 64px; }
+  #clk span { position: absolute; left: 0; right: 0; font-size: 60px; font-weight: 600; color: rgba(255,255,255,.74); line-height: 64px; }
+  #big { position: absolute; left: 0; top: 540px; width: 1920px; height: 128px; font-family: Figtree; color: #fff; text-align: center; }
+  #big span { position: absolute; left: 0; right: 0; font-size: 112px; font-weight: 700; letter-spacing: -.045em; line-height: 128px; }
+  #line { font-size: 48px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="4"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M8 3h8l3 8H5Z"/><path d="M12 11v7M8 21h8"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></symbol>
+</svg>
+
+<div id="bg"></div>
+<div id="stars"></div>
+<div id="grain"></div>
+<div class="stage" id="stage">
+<!-- 1 Question 1 -->
+<div class="slot"><section class="screen" data-pick="1">
+  <div class="sky sky-short"></div>
+  <div class="status light"><b>10:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+  <div class="topbar"><span class="round glassy"><svg><use href="#i-back"/></svg></span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div><span class="round ghost"></span></div>
+  <div class="q-head"><small>Question 1 of 3</small><h2>What keeps you up most nights?</h2></div>
+  <div class="options">
+    <div class="option"><img src="../img/moon/violet.webp" alt=""><span><b>Racing thoughts</b><small>Hard to switch off</small></span><i class="tick"><svg><use href="#i-check"/></svg></i></div>
+    <div class="option"><img src="../img/moon/peach.webp" alt=""><span><b>One more video</b><small>The phone comes to bed</small></span><i class="tick"><svg><use href="#i-check"/></svg></i></div>
+    <div class="option"><img src="../img/moon/blue.webp" alt=""><span><b>Light and noise</b><small>The room never gets calm</small></span><i class="tick"><svg><use href="#i-check"/></svg></i></div>
+  </div>
+  <div class="bottom"><div class="btn primary" data-press>Continue</div></div>
+</section></div>
+
+<!-- 3 Wake time -->
+<div class="slot"><section class="screen" id="s-wake">
+  <div class="sky sky-short"></div>
+  <div class="status light"><b>10:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+  <div class="topbar"><span class="round glassy"><svg><use href="#i-back"/></svg></span><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><span class="round ghost"></span></div>
+  <div class="q-head"><small>Question 3 of 3</small><h2>When do you want to wake up?</h2></div>
+  <div class="wheel"><div class="band"></div><div class="list" id="wheel">
+    <div class="row">5:30<small>am</small></div><div class="row">5:45<small>am</small></div><div class="row">6:00<small>am</small></div><div class="row">6:15<small>am</small></div>
+    <div class="row">6:30<small>am</small></div><div class="row">6:45<small>am</small></div><div class="row">7:00<small>am</small></div><div class="row">7:15<small>am</small></div>
+    <div class="row">7:30<small>am</small></div><div class="row">7:45<small>am</small></div><div class="row">8:00<small>am</small></div>
+  </div></div>
+  <p class="note">Lights out at <b>10:45 pm</b> gives you eight hours</p>
+  <div class="bottom"><div class="btn primary" data-press>Build my plan</div></div>
+</section></div>
+
+<!-- 5 Tonight -->
+<div class="slot"><section class="screen" id="s-tonight">
+  <div class="sky sky-head"><img class="cloud c-d" src="../img/cloud/c2.webp" alt=""></div>
+  <div class="status light"><b>10:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+  <div class="head"><span class="brand">Drift</span><span class="round glassy"><svg><use href="#i-bell"/></svg></span></div>
+  <div class="week glass-card">
+    <div class="day"><small>Mon</small><img src="../img/moon/mint.webp" alt=""><em>8</em></div>
+    <div class="day"><small>Tue</small><img src="../img/moon/blue.webp" alt=""><em>9</em></div>
+    <div class="day"><small>Wed</small><img src="../img/moon/peach.webp" alt=""><em>10</em></div>
+    <div class="day"><small>Thu</small><img src="../img/moon/violet.webp" alt=""><em>11</em></div>
+    <div class="day today"><small>Fri</small><span class="empty"></span><em>12</em></div>
+    <div class="day"><small>Sat</small><span class="empty"></span><em>13</em></div>
+    <div class="day"><small>Sun</small><span class="empty"></span><em>14</em></div>
+  </div>
+  <div class="greet"><h3>Good evening, Mia</h3><small>Friday, December 12</small></div>
+  <div class="orb-wrap"><img class="orb" data-bob src="../img/moon/lilac.webp" alt=""><div class="orb-text"><b id="count">1 h 00 min</b></div></div>
+  <div class="steps">
+    <div class="step done" style="--strike:100%"><span class="ic"><svg><use href="#i-lamp"/></svg></span><b>Dim the lights</b><time>9:45</time></div>
+    <div class="step now" id="st2"><span class="ic"><svg><use href="#i-phone"/></svg></span><b>Phone to the hallway</b><time>10:15</time></div>
+    <div class="step" id="st3"><span class="ic"><svg><use href="#i-pen"/></svg></span><b>Two-minute worry list</b><time>10:30</time></div>
+  </div>
+  <nav class="tabbar">
+    <span class="tab on"><svg><use href="#i-moon"/></svg>Tonight</span><span class="tab"><svg><use href="#i-cal"/></svg>Nights</span>
+    <span class="tab"><svg><use href="#i-wave"/></svg>Sounds</span><span class="tab"><svg><use href="#i-user"/></svg>You</span>
+  </nav>
+</section></div>
+
+<!-- 6 Nights -->
+<div class="slot"><section class="screen" id="s-nights">
+  <div class="sky sky-short"></div>
+  <div class="status light"><b>10:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+  <div class="head"><span class="brand">Nights</span><span class="round glassy"><svg><use href="#i-cal"/></svg></span></div>
+  <div class="month glass-card">
+    <div class="month-top"><b>December</b><small id="ncount">0 nights</small></div>
+    <div class="dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+    <div class="grid" id="ngrid"></div>
+  </div>
+  <div class="summary">
+    <div class="sum-card"><small>On plan</small><b><em id="onplan" style="font-style:normal">0</em> <span id="ofn">of 11</span></b></div>
+    <div class="sum-card"><small>Avg. lights out</small><b>10:52</b></div>
+  </div>
+  <div class="legend">
+    <span class="pill" style="--c:#5CC8A8"><i></i>Rested</span><span class="pill" style="--c:#5B9BEA"><i></i>On plan</span>
+    <span class="pill" style="--c:#F2A27E"><i></i>Late</span><span class="pill" style="--c:#8E6FE0"><i></i>Restless</span>
+  </div>
+  <nav class="tabbar">
+    <span class="tab"><svg><use href="#i-moon"/></svg>Tonight</span><span class="tab on"><svg><use href="#i-cal"/></svg>Nights</span>
+    <span class="tab"><svg><use href="#i-wave"/></svg>Sounds</span><span class="tab"><svg><use href="#i-user"/></svg>You</span>
+  </nav>
+</section></div>
+
+</div>
+
+
+<img class="abs" id="moon" src="../img/moon/lilac.webp" alt="">
+<div class="abs" id="word">Drift</div>
+<div class="abs" id="line">A gentle sleep coach</div>
+<div class="glass" id="lens"></div>
+<div id="count-sc"><div id="clk"><span id="tm-a"></span><span id="tm-b"></span></div><div id="odo"><span id="od-a"></span><span id="od-b"></span></div><div id="sheepw">sheep</div></div>
+<div id="big"><span id="bg-a"></span><span id="bg-b"></span></div>
+<div id="cap"><span id="cp-a"></span><span id="cp-b"></span></div>
+<script src="lens.js"></script>
+<script src="story-c.js"></script>
+</body>
+</html>
